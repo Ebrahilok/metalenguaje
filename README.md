@@ -63,6 +63,8 @@ Se encontraron 2 errores.
 
 Para correr las pruebas: `python -m pytest`.
 
+Para escribir tus propios cuestionarios, revisa la [guía rápida](docs/guia-rapida.md): palabras clave, cómo hacer cada tipo de pregunta y cómo arreglar los errores más comunes.
+
 ## Equipo
 
 | Integrante | Rol Scrum |
@@ -77,6 +79,7 @@ Todos participamos en el desarrollo, aunque cada quien tenga un rol definido.
 
 ## Documentación
 
+- [Guía rápida para escribir un cuestionario](docs/guia-rapida.md)
 - [Entrega final de la Semana 0 (PDF)](docs/semana-0/entrega-semana-0.pdf) y [Word](docs/semana-0/entrega-semana-0.docx)
 - [Entrega del Sprint 1 (PDF)](docs/semana-1/entrega-semana-1.pdf) y [Word](docs/semana-1/entrega-semana-1.docx)
 - [Entrega del Sprint 2 (PDF)](docs/semana-2/entrega-semana-2.pdf) y [Word](docs/semana-2/entrega-semana-2.docx)
