@@ -12,13 +12,13 @@ El proyecto se trabaja con **Scrum** en 4 sprints de una semana.
 |---|---|---|
 | Semana 0: Preparación | Visión, backlog inicial, Definition of Done, roles | ✅ Entregada |
 | Sprint 1: Fundamentos y especificación | Investigación de metalenguajes, gramática y notación v0.1, contratos entre las partes del programa | ✅ Entregado |
-| Sprint 2: Núcleo | Analizador léxico y sintáctico, semántica, pruebas unitarias | ⏳ Pendiente |
+| Sprint 2: Núcleo | Analizador léxico y sintáctico, validador, semántica, pruebas unitarias | ✅ Entregado |
 | Sprint 3: Ampliación y validación | Más construcciones, mensajes de error, ejemplos, validación con la docente | ⏳ Pendiente |
 | Sprint 4: Cierre | Manual de usuario, documentación técnica, demo final | ⏳ Pendiente |
 
 ## Una idea de cómo se va a ver
 
-Así se ve un archivo `.cst` con la [especificación v0.1](docs/especificacion/especificacion-v0.1.md) del Sprint 1.
+Así se ve un archivo `.cst` con la [especificación v0.2](docs/especificacion/especificacion-v0.2.md).
 
 ```text
 cuestionario "Repaso de Procesadores de Lenguajes"
@@ -37,6 +37,32 @@ pregunta abierta "¿Qué significan las siglas DSL?" puntos 1
   acepta "lenguaje de dominio especifico", "domain specific language"
 ```
 
+## Cómo usarlo (prototipo del Sprint 2)
+
+Se necesita Python 3.11 o superior. Desde la carpeta del repositorio:
+
+```text
+pip install -e .[pruebas]
+cuestiona revisar ejemplos/validos/03-repaso-completo.cst
+```
+
+Sin instalar nada también funciona así (en PowerShell: `$env:PYTHONPATH="src"`):
+
+```text
+PYTHONPATH=src python -m cuestiona revisar ejemplos/validos/03-repaso-completo.cst
+```
+
+Si el archivo está bien, dice cuántas preguntas encontró. Si tiene errores, los muestra todos con su línea y columna:
+
+```text
+$ cuestiona revisar ejemplos/invalidos/01-sin-titulo.cst
+ejemplos/invalidos/01-sin-titulo.cst:1:14: el cuestionario no tiene título. Escribe el nombre entre las comillas.
+ejemplos/invalidos/01-sin-titulo.cst:2:1: la pregunta no tiene ninguna opción correcta. Marca la correcta con * en vez de -.
+Se encontraron 2 errores.
+```
+
+Para correr las pruebas: `python -m pytest`.
+
 ## Equipo
 
 | Integrante | Rol Scrum |
@@ -53,10 +79,12 @@ Todos participamos en el desarrollo, aunque cada quien tenga un rol definido.
 
 - [Entrega final de la Semana 0 (PDF)](docs/semana-0/entrega-semana-0.pdf) y [Word](docs/semana-0/entrega-semana-0.docx)
 - [Entrega del Sprint 1 (PDF)](docs/semana-1/entrega-semana-1.pdf) y [Word](docs/semana-1/entrega-semana-1.docx)
+- [Entrega del Sprint 2 (PDF)](docs/semana-2/entrega-semana-2.pdf) y [Word](docs/semana-2/entrega-semana-2.docx)
 - [Investigación de metalenguajes](docs/especificacion/investigacion-metalenguajes.md)
-- [Especificación del lenguaje v0.1](docs/especificacion/especificacion-v0.1.md)
+- [Especificación del lenguaje v0.2](docs/especificacion/especificacion-v0.2.md) (la [v0.1](docs/especificacion/especificacion-v0.1.md) es la del Sprint 1)
+- [Semántica del lenguaje](docs/especificacion/semantica.md)
 - [Contratos entre las partes del programa](docs/especificacion/contratos.md)
-- [Actas del Sprint 1](docs/sprints/sprint-1/)
+- [Actas del Sprint 1](docs/sprints/sprint-1/) y [del Sprint 2](docs/sprints/sprint-2/)
 - [Visión del producto](docs/semana-0/vision-del-producto.md)
 - [Product Backlog](docs/semana-0/product-backlog.md)
 - [Definition of Done](docs/semana-0/definition-of-done.md)
@@ -75,16 +103,24 @@ Todos participamos en el desarrollo, aunque cada quien tenga un rol definido.
 ```text
 metalenguaje/
 ├── README.md
+├── pyproject.toml         # Datos del paquete y configuración de pytest
 ├── docs/
 │   ├── semana-0/          # Visión, backlog, DoD y roles
 │   ├── semana-1/          # Entrega del Sprint 1 (PDF y Word)
-│   ├── especificacion/    # Investigación, especificación v0.1 y contratos
+│   ├── semana-2/          # Entrega del Sprint 2 (PDF y Word)
+│   ├── especificacion/    # Investigación, especificación, semántica y contratos
 │   ├── sprints/           # Actas, sprint backlogs y burndown de cada sprint
 │   │   └── plantillas/
 │   └── uso-de-ia.md
-├── src/                   # Código del metalenguaje (desde el Sprint 2)
-├── ejemplos/              # Cuestionarios válidos e inválidos (desde el Sprint 2)
-└── tests/                 # Pruebas unitarias y de integración (desde el Sprint 2)
+├── src/cuestiona/
+│   ├── lexico.py          # Analizador léxico: texto → tokens
+│   ├── sintactico.py      # Analizador sintáctico: tokens → Cuestionario
+│   ├── validador.py       # Reglas que la gramática no revisa
+│   ├── modelo.py          # Clases Cuestionario, Seccion, Pregunta y Opcion
+│   ├── errores.py         # Formato de los errores
+│   └── cli.py             # Comando cuestiona revisar
+├── ejemplos/
+│   ├── validos/           # Cuestionarios bien escritos
+│   └── invalidos/         # Cuestionarios con errores y su salida esperada (.esperado)
+└── tests/                 # Pruebas unitarias y de integración (pytest)
 ```
-
-Las carpetas `src/`, `ejemplos/` y `tests/` se crean cuando empiece la implementación.

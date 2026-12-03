@@ -99,3 +99,16 @@ cuestiona exportar repaso.cst --html
 ```
 
 El programa termina con código 0 si no hubo errores y con código 1 si hubo alguno, para que se pueda usar en pruebas automáticas.
+
+## 6. Cambios en el Sprint 2
+
+Al programar el núcleo se ajustaron algunos detalles. Se avisaron en el grupo y se revisaron en la Sprint Review del 03/12/2026.
+
+| Cambio | Por qué |
+|---|---|
+| `Cuestionario.titulo` puede ser `None` cuando falta la línea `cuestionario`, y `""` cuando las comillas están vacías. | Así el validador no repite el error de "no tiene título" que ya dio el analizador sintáctico. |
+| `Cuestionario` guarda `linea` y `columna` del título, y `Pregunta` guarda `columna`. | Para que los errores señalen la columna exacta (HU-05 CA1). |
+| `Cuestionario.preguntas()` devuelve todas las preguntas en orden. | Lo usan el validador, la consola y lo va a usar el intérprete. |
+| `analizar` devuelve `None` solo si el archivo está vacío; si hay errores devuelve el cuestionario incompleto. | Para que el validador revise las preguntas que sí se leyeron bien y se muestren todos los errores juntos. |
+| Nueva función `procesar(texto, archivo)` en `cuestiona/__init__.py`. | Junta las tres partes (léxico, sintáctico y validador) y devuelve `(Cuestionario, list[Error])` ordenados por línea. Es lo que van a usar el intérprete y los exportadores. |
+| Token `ERROR` en el analizador léxico. | Marca que una línea no se pudo leer completa para que el sintáctico la salte sin dar más errores. |

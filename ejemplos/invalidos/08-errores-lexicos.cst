@@ -1,0 +1,11 @@
+cuestionario "Errores al escribir"
+
+pregunta vf "Falta cerrar las comillas
+  respuesta verdadero
+
+pregunta opcion ¿Sin comillas?
+  * "A"
+  - "B"
+
+pregunta vf "Esta sí está bien."
+  respuesta falso

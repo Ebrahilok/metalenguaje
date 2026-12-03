@@ -1,0 +1,15 @@
+cuestionario "Errores de opción múltiple"
+
+pregunta opcion "Solo tiene una opción"
+  * "Única"
+
+pregunta opcion "Tiene dos correctas"
+  * "Primera"
+  * "Segunda"
+  - "Tercera"
+
+pregunta opcion "No tiene ninguna correcta"
+  - "Uno"
+  - "Dos"
+
+pregunta opcion "No tiene opciones"

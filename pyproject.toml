@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cuestiona"
+version = "0.2.0"
+description = "Metalenguaje para describir cuestionarios (proyecto de Procesadores de Lenguajes)"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+pruebas = ["pytest>=8"]
+
+[project.scripts]
+cuestiona = "cuestiona.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

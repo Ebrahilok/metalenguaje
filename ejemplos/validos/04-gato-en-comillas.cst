@@ -1,0 +1,6 @@
+# El # dentro de las comillas no es comentario
+cuestionario "Lenguajes #1"
+
+pregunta opcion "¿Qué lenguaje usa # para comentarios?"   # este sí es comentario
+  * "Python"
+  - "C#"

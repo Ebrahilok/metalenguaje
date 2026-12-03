@@ -1,0 +1,10 @@
+cuestionario "Errores de verdadero o falso"
+
+pregunta vf "No tiene respuesta"
+
+pregunta vf "La respuesta no es verdadero ni falso"
+  respuesta si
+
+pregunta vf "Tiene dos respuestas"
+  respuesta verdadero
+  respuesta falso

@@ -1,0 +1,4 @@
+cuestionario ""
+pregunta opcion "¿Cuál es la correcta?"
+  - "Esta no"
+  - "Esta tampoco"

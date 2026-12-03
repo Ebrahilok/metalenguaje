@@ -1,0 +1,11 @@
+cuestionario "Palabras mal escritas"
+
+sección "Tema 1"
+
+pregunta opcion "¿Cuál es correcta?"
+  * "Esta"
+  - "Esta no"
+  explicasion "Así no se escribe explicacion."
+
+pregunta multiple "¿Cuál tipo es?"
+  * "Ninguno"

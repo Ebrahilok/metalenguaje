@@ -1,0 +1,4 @@
+cuestionario "Prueba corta"
+
+pregunta vf "Un token es la pieza más pequeña con significado."
+  respuesta verdadero

@@ -1,0 +1,3 @@
+01-sin-titulo.cst:1:14: el cuestionario no tiene título. Escribe el nombre entre las comillas.
+01-sin-titulo.cst:2:1: la pregunta no tiene ninguna opción correcta. Marca la correcta con * en vez de -.
+Se encontraron 2 errores.

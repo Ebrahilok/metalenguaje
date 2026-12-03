@@ -1,0 +1,23 @@
+# Repaso del primer parcial
+cuestionario "Repaso de Procesadores de Lenguajes" aleatorio
+
+pregunta vf "EBNF sirve para escribir reglas de un lenguaje."   # queda en "General"
+  respuesta verdadero
+
+seccion "Análisis léxico"
+
+pregunta opcion "¿Qué hace el analizador léxico?" puntos 2
+  * "Separa el texto en tokens"
+  - "Ejecuta el programa"
+  - "Dibuja la interfaz"
+
+pregunta abierta "¿Con qué se reconocen los tokens?"
+  acepta "expresiones regulares", "regex"
+  explicacion "Cada token se puede describir con un patrón."
+
+seccion "Análisis sintáctico"
+
+pregunta opcion "¿Qué recibe el analizador sintáctico?"
+  - "El archivo sin leer"
+  * "La lista de tokens"
+  explicacion "Primero pasa el léxico y luego el sintáctico."

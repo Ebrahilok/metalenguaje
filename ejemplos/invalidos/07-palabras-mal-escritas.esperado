@@ -1,0 +1,4 @@
+07-palabras-mal-escritas.cst:3:1: 'sección' se escribe 'seccion', en minúsculas y sin acento.
+07-palabras-mal-escritas.cst:8:3: no se reconoce 'explicasion'. ¿Quisiste decir 'explicacion'?
+07-palabras-mal-escritas.cst:10:10: no se reconoce 'multiple'. Los tipos son opcion, vf o abierta.
+Se encontraron 3 errores.

@@ -1,0 +1,13 @@
+# Preguntas sacadas de la clase del 20 de noviembre
+cuestionario "Repaso de análisis léxico"
+
+pregunta opcion "¿Qué hace el analizador léxico?" puntos 2
+  * "Separa el texto en tokens"
+  - "Ejecuta el programa"
+  - "Dibuja la interfaz"
+
+pregunta vf "Las expresiones regulares sirven para reconocer tokens."
+  respuesta verdadero
+
+pregunta vf "Un comentario se vuelve un token."   # esta es falsa
+  respuesta falso

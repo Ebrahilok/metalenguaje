@@ -1,0 +1,4 @@
+06-verdadero-falso.cst:3:1: la pregunta de verdadero o falso no tiene respuesta. Agrega una línea respuesta verdadero o respuesta falso.
+06-verdadero-falso.cst:6:13: la respuesta solo puede ser verdadero o falso, se encontró 'si'.
+06-verdadero-falso.cst:10:3: esta pregunta ya tiene una respuesta.
+Se encontraron 3 errores.

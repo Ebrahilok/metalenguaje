@@ -1,0 +1,5 @@
+05-opciones-incorrectas.cst:3:1: la pregunta solo tiene 1 opción y necesita al menos 2.
+05-opciones-incorrectas.cst:6:1: la pregunta tiene 2 opciones marcadas con * y solo una puede ser la correcta.
+05-opciones-incorrectas.cst:11:1: la pregunta no tiene ninguna opción correcta. Marca la correcta con * en vez de -.
+05-opciones-incorrectas.cst:15:1: la pregunta no tiene opciones. Agrega al menos 2, marcando la correcta con *.
+Se encontraron 4 errores.

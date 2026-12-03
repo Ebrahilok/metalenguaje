@@ -1,0 +1,3 @@
+08-errores-lexicos.cst:3:13: falta cerrar las comillas del texto.
+08-errores-lexicos.cst:6:17: no se reconoce el carácter '¿'. Si es parte de un texto, ponlo dentro de las comillas.
+Se encontraron 2 errores.
