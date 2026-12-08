@@ -1,0 +1,56 @@
+# Cuestionario para la validación con la docente (HU-10)
+# Tiene los tres tipos de pregunta, secciones y puntos.
+cuestionario "Primer parcial de Procesadores de Lenguajes"
+
+pregunta vf "Un metalenguaje es un lenguaje que sirve para describir otros lenguajes."
+  respuesta verdadero
+
+pregunta abierta "¿Qué significan las siglas DSL?"
+  acepta "lenguaje de dominio especifico", "domain specific language"
+
+seccion "Análisis léxico"
+
+pregunta opcion "¿Qué hace el analizador léxico?" puntos 2
+  * "Separa el texto en tokens"
+  - "Revisa que las reglas de la gramática se cumplan"
+  - "Ejecuta el programa"
+  explicacion "El léxico solo junta las letras en piezas con significado."
+
+pregunta vf "Los comentarios llegan como tokens al analizador sintáctico."
+  respuesta falso
+
+pregunta abierta "¿Con qué se describen normalmente los tokens?" puntos 2
+  acepta "expresiones regulares", "regex"
+
+pregunta opcion "¿Cuál de estos NO es un token?"
+  - "Una palabra clave"
+  - "Un número"
+  * "Un espacio en blanco"
+  - "Un texto entre comillas"
+
+seccion "Análisis sintáctico"
+
+pregunta opcion "¿Qué recibe el analizador sintáctico?"
+  - "El archivo sin leer"
+  * "La lista de tokens"
+  - "El resultado del programa"
+
+pregunta abierta "¿En qué notación escribimos la gramática de Cuestiona?" puntos 2
+  acepta "EBNF", "Backus-Naur extendida", "forma de Backus-Naur extendida"
+
+pregunta vf "Con la recuperación en modo pánico el analizador se detiene en el primer error."
+  respuesta falso
+  explicacion "Se salta hasta la siguiente pregunta y sigue buscando errores."
+
+seccion "Análisis semántico"
+
+pregunta opcion "¿Qué revisa el validador de Cuestiona?" puntos 2
+  - "Que las palabras estén bien escritas"
+  * "Reglas que la gramática no puede revisar sola, como que haya una sola opción correcta"
+  - "Que el archivo tenga la extensión .cst"
+
+pregunta vf "Una pregunta sin puntos vale 1 punto."
+  respuesta verdadero
+
+pregunta abierta "¿Cómo se llama la estructura que arma el sintáctico con las piezas del cuestionario?" puntos 2
+  acepta "sintaxis abstracta", "árbol de sintaxis abstracta", "AST", "metamodelo"

@@ -1,0 +1,40 @@
+Repaso de Procesadores de Lenguajes
+4 preguntas, 5 puntos en total. Escribe tu respuesta y presiona Enter.
+
+Pregunta 1 de 4 (sección General, 1 punto)
+EBNF sirve para escribir reglas de un lenguaje.
+  v) verdadero
+  f) falso
+Tu respuesta: si
+Escribe v si es verdadero o f si es falso.
+Tu respuesta: V
+
+Pregunta 2 de 4 (sección Análisis léxico, 2 puntos)
+¿Qué hace el analizador léxico?
+  a) Separa el texto en tokens
+  b) Ejecuta el programa
+  c) Dibuja la interfaz
+Tu respuesta: d
+Escribe solo la letra de una opción, de la a a la c.
+Tu respuesta: c
+
+Pregunta 3 de 4 (sección Análisis léxico, 1 punto)
+¿Con qué se reconocen los tokens?
+Tu respuesta:   Expresiones   Regulares 
+
+Pregunta 4 de 4 (sección Análisis sintáctico, 1 punto)
+¿Qué recibe el analizador sintáctico?
+  a) El archivo sin leer
+  b) La lista de tokens
+Tu respuesta: b
+
+Resultado
+  General: 1 de 1 punto
+  Análisis léxico: 1 de 3 puntos
+  Análisis sintáctico: 1 de 1 punto
+Calificación: 3 de 5 puntos (60%).
+
+Preguntas que tuviste mal:
+  2. ¿Qué hace el analizador léxico?
+     Contestaste: c) Dibuja la interfaz
+     Respuesta correcta: a) Separa el texto en tokens

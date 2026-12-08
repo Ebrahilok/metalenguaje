@@ -1,0 +1,3 @@
+09-abierta-sin-acepta.cst:3:1: la pregunta abierta no tiene respuestas aceptadas. Agrega una línea acepta "respuesta" con al menos una.
+09-abierta-sin-acepta.cst:6:1: una de las respuestas aceptadas está vacía. Escribe la respuesta entre las comillas.
+Se encontraron 2 errores.

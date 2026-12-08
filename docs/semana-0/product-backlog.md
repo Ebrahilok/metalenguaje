@@ -1,7 +1,7 @@
 # Product Backlog
 
 **Responsable:** Ebrahim Ali (Product Owner)  
-**Última actualización:** 3 de diciembre de 2026 (cierre del Sprint 2)
+**Última actualización:** 6 de diciembre de 2026 (cierre del Sprint 3)
 
 Las historias técnicas (HT) y las de usuario (HU) están mezcladas y ordenadas por sprint; dentro de cada sprint la de prioridad más alta va arriba. La estimación está en **puntos de historia (SP)** con la escala 1, 2, 3, 5, 8: es esfuerzo relativo, no horas. El sprint asignado se confirma en cada Sprint Planning.
 
@@ -15,10 +15,10 @@ Las historias técnicas (HT) y las de usuario (HU) están mezcladas y ordenadas 
 | HU-01 | Crear un cuestionario con título y comentarios | Alta (4) | 5 SP | Sprint 2 (Terminado) |
 | HU-02 | Preguntas de opción múltiple y de verdadero/falso | Alta (5) | 5 SP | Sprint 2 (Terminado) |
 | HU-05 | Mensajes de error con número de línea | Alta (6) | 5 SP | Sprint 2 (Terminado) |
-| HU-03 | Preguntas de respuesta abierta | Alta (7) | 3 SP | Sprint 3 (Pendiente) |
-| HU-06 | Aplicar el cuestionario en consola | Alta (8) | 8 SP | Sprint 3 (Pendiente) |
-| HU-04 | Puntos por pregunta y secciones | Media (9) | 5 SP | Sprint 3 (Pendiente) |
-| HU-10 | Validar el lenguaje con la docente | Media (10) | 3 SP | Sprint 3 (Pendiente) |
+| HU-03 | Preguntas de respuesta abierta | Alta (7) | 3 SP | Sprint 3 (Terminado) |
+| HU-06 | Aplicar el cuestionario en consola | Alta (8) | 8 SP | Sprint 3 (Terminado) |
+| HU-04 | Puntos por pregunta y secciones | Media (9) | 5 SP | Sprint 3 (Terminado) |
+| HU-10 | Validar el lenguaje con la docente | Media (10) | 3 SP | Sprint 3 ([Completar: Terminado, o En progreso y pasa al Sprint 4]) |
 | HU-09 | Manual de usuario con ejemplos | Alta (11) | 3 SP | Sprint 4 (Pendiente) |
 | HU-08 | Exportar el cuestionario a JSON y HTML | Media (12) | 8 SP | Sprint 4 (Pendiente) |
 | HU-07 | Retroalimentación y orden aleatorio | Baja (13) | 5 SP | Sprint 4 (Pendiente) |
@@ -120,7 +120,7 @@ Historia de usuario | Prioridad Alta | 5 SP | Sprint 2
 
 ### Sprint 3: Ampliación y validación con la profesora
 
-Del 4 al 6 de diciembre de 2026 (se confirma en el Planning). Puntos comprometidos: 19.
+Del 4 al 6 de diciembre de 2026. Puntos comprometidos: 19. Puntos terminados: 16 [Completar: 19 si la HU-10 se terminó].
 
 Historia de usuario | Prioridad Alta | 3 SP | Sprint 3
 

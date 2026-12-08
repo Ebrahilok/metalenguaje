@@ -1,0 +1,10 @@
+cuestionario "Errores de respuesta abierta"
+
+pregunta abierta "No tiene respuestas aceptadas"
+  explicacion "Le falta la línea acepta."
+
+pregunta abierta "Una de las respuestas está vacía"
+  acepta "token", ""
+
+pregunta abierta "Esta sí está bien"
+  acepta "analizador léxico", "lexer"

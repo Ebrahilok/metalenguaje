@@ -34,6 +34,10 @@ class Seccion:
     linea: int  # 0 para la sección "General", que no se escribe en el archivo
     preguntas: list[Pregunta] = field(default_factory=list)
 
+    def total_puntos(self) -> int:
+        """Lo que vale la sección: la suma de los puntos de sus preguntas (HU-04)."""
+        return sum(p.puntos for p in self.preguntas)
+
 
 @dataclass
 class Cuestionario:
@@ -50,3 +54,7 @@ class Cuestionario:
     def preguntas(self) -> list[Pregunta]:
         """Todas las preguntas, en el orden del archivo."""
         return [p for s in self.secciones for p in s.preguntas]
+
+    def total_puntos(self) -> int:
+        """Lo que vale todo el cuestionario (HU-04 CA4)."""
+        return sum(s.total_puntos() for s in self.secciones)

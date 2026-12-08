@@ -78,3 +78,77 @@ def test_validar_no_cambia_el_cuestionario():
     antes = repr(cuestionario)
     assert validar(cuestionario) == []
     assert repr(cuestionario) == antes
+
+
+# ---------------------------------------------------------------- Sprint 3
+
+def test_abierta_con_acepta_es_valida():
+    # HU-03 CA1
+    assert errores_de('cuestionario "A"\npregunta abierta "x"\n acepta "a", "b"') == []
+
+
+def test_abierta_sin_acepta():
+    # HU-03 CA2 (regla 5)
+    assert errores_de('cuestionario "A"\npregunta abierta "x"') == [(
+        2, 1,
+        "la pregunta abierta no tiene respuestas aceptadas. "
+        'Agrega una línea acepta "respuesta" con al menos una.',
+    )]
+
+
+def test_abierta_con_respuesta_vacia():
+    errores = errores_de('cuestionario "A"\npregunta abierta "x"\n acepta "a", "  "')
+    assert len(errores) == 1
+    assert "está vacía" in errores[0][2]
+
+
+def test_puntos_de_una_pregunta():
+    # HU-04 CA1
+    cuestionario, _ = procesar('cuestionario "A"\npregunta vf "x" puntos 4\n respuesta falso', "p.cst")
+    assert cuestionario.preguntas()[0].puntos == 4
+
+
+def test_sin_puntos_vale_uno():
+    # HU-04 CA2
+    cuestionario, _ = procesar('cuestionario "A"\npregunta vf "x"\n respuesta falso', "p.cst")
+    assert cuestionario.preguntas()[0].puntos == 1
+
+
+def test_puntos_cero():
+    # HU-04 CA3 (regla 6)
+    assert errores_de('cuestionario "A"\npregunta vf "x" puntos 0\n respuesta falso') == [
+        (2, 1, "la pregunta vale 0 puntos y tiene que valer al menos 1.")
+    ]
+
+
+def test_puntos_negativos():
+    # HU-04 CA3
+    assert errores_de('cuestionario "A"\npregunta vf "x" puntos -3\n respuesta falso') == [
+        (2, 24, "los puntos no pueden ser negativos. Escribe un número mayor a 0.")
+    ]
+
+
+def test_puntos_que_no_son_numero():
+    # HU-04 CA3
+    errores = errores_de('cuestionario "A"\npregunta vf "x" puntos tres\n respuesta falso')
+    assert len(errores) == 1
+    assert "número entero" in errores[0][2]
+
+
+def test_total_de_puntos_y_secciones():
+    # HU-04 CA4, CA5 y CA6
+    texto = (
+        'cuestionario "A"\n'
+        'pregunta vf "suelta" puntos 2\n respuesta falso\n'
+        'seccion "Uno"\n'
+        'pregunta vf "a" puntos 3\n respuesta falso\n'
+        'pregunta vf "b"\n respuesta falso\n'
+        'seccion "Dos"\n'
+        'pregunta vf "c" puntos 5\n respuesta falso\n'
+    )
+    cuestionario, errores = procesar(texto, "p.cst")
+    assert errores == []
+    assert [(s.nombre, len(s.preguntas), s.total_puntos()) for s in cuestionario.secciones] == [
+        ("General", 1, 2), ("Uno", 2, 4), ("Dos", 1, 5),
+    ]
+    assert cuestionario.total_puntos() == 11

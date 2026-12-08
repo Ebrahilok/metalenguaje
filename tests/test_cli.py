@@ -75,6 +75,62 @@ def test_comando_desconocido():
 
 
 def test_comandos_de_sprints_siguientes():
-    codigo, salida = correr("aplicar", "a.cst")
+    codigo, salida = correr("exportar", "a.cst")
     assert codigo == 1
     assert "todavía no está disponible" in salida
+
+
+# ---------------------------------------------------------------- Sprint 3
+
+APLICAR = EJEMPLOS / "aplicar"
+
+
+def test_revisar_muestra_el_total_de_puntos():
+    # HU-04 CA4
+    _, salida = correr("revisar", str(EJEMPLOS / "validos" / "03-repaso-completo.cst"))
+    assert "En total vale 5 puntos." in salida
+
+
+def test_aplicar_con_respuestas_grabadas():
+    # HU-06: la sesión de ejemplos/aplicar/ tiene que salir igual.
+    entrada = io.StringIO((APLICAR / "03-repaso.respuestas").read_text(encoding="utf-8"))
+    salida = io.StringIO()
+    codigo = main(["aplicar", str(EJEMPLOS / "validos" / "03-repaso-completo.cst")], salida, entrada)
+    esperado = (APLICAR / "03-repaso.esperado").read_text(encoding="utf-8")
+    assert codigo == 0
+    assert salida.getvalue().splitlines() == esperado.splitlines()
+
+
+def test_aplicar_archivo_con_errores_no_se_aplica():
+    # HU-06 CA5
+    salida = io.StringIO()
+    codigo = main(
+        ["aplicar", str(EJEMPLOS / "invalidos" / "10-puntos-invalidos.cst")],
+        salida, io.StringIO("v\n"),
+    )
+    texto = salida.getvalue()
+    assert codigo == 1
+    assert "Se encontraron 3 errores." in texto
+    assert "no se puede aplicar hasta que se corrijan los errores" in texto
+    assert "Pregunta 1" not in texto
+
+
+def test_aplicar_archivo_que_no_existe():
+    codigo, salida = correr("aplicar", "no-existe.cst")
+    assert codigo == 1
+    assert salida.strip() == "No se encontró el archivo no-existe.cst."
+
+
+def test_aplicar_con_entrada_incompleta():
+    salida = io.StringIO()
+    codigo = main(
+        ["aplicar", str(EJEMPLOS / "validos" / "03-repaso-completo.cst")],
+        salida, io.StringIO("v\n"),
+    )
+    assert codigo == 1
+    assert "Se terminó la entrada antes de contestar todas las preguntas." in salida.getvalue()
+
+
+def test_ayuda_incluye_aplicar():
+    _, salida = correr("ayuda")
+    assert "cuestiona aplicar" in salida

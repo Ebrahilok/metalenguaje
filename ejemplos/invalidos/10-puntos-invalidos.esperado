@@ -1,0 +1,4 @@
+10-puntos-invalidos.cst:3:1: la pregunta vale 0 puntos y tiene que valer al menos 1.
+10-puntos-invalidos.cst:6:45: los puntos no pueden ser negativos. Escribe un número mayor a 0.
+10-puntos-invalidos.cst:9:47: después de puntos va un número entero, se encontró 'dos'.
+Se encontraron 3 errores.

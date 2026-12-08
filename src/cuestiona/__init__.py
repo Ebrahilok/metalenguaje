@@ -5,8 +5,9 @@ from .lexico import tokenizar
 from .modelo import Cuestionario, Opcion, Pregunta, Seccion
 from .sintactico import analizar
 from .validador import validar
+from .interprete import Resultado, aplicar
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 
 def procesar(texto: str, archivo: str = "cuestionario.cst"):

@@ -1,0 +1,15 @@
+cuestionario "Errores de puntos"
+
+pregunta vf "Vale cero puntos" puntos 0
+  respuesta verdadero
+
+pregunta vf "Tiene puntos negativos" puntos -2
+  respuesta falso
+
+pregunta vf "Los puntos no son número" puntos dos
+  respuesta falso
+
+seccion "Esta sección está bien"
+
+pregunta vf "Vale 3 puntos" puntos 3
+  respuesta verdadero

@@ -5,15 +5,17 @@ no puede revisar sola, por ejemplo que una pregunta tenga exactamente una
 opción correcta. Esas reglas (sección 2.4 de la especificación) se revisan
 aquí, sobre el Cuestionario que ya armó el analizador sintáctico.
 
-Reglas que se revisan en el Sprint 2:
-  1. El título no puede estar vacío (HU-01).
-  3. Una pregunta opcion tiene al menos 2 opciones y exactamente una con * (HU-02).
-  4. Una pregunta vf tiene respuesta verdadero o falso (HU-02).
+Reglas que se revisan:
+  1. El título no puede estar vacío (HU-01, Sprint 2).
+  3. Una pregunta opcion tiene al menos 2 opciones y exactamente una con * (HU-02, Sprint 2).
+  4. Una pregunta vf tiene respuesta verdadero o falso (HU-02, Sprint 2).
+  5. Una pregunta abierta tiene al menos una respuesta en acepta (HU-03, Sprint 3).
+  6. Los puntos de una pregunta son mayores a 0 (HU-04, Sprint 3).
 
 La regla 2 (al menos una pregunta) la revisa el analizador sintáctico,
 porque solo él sabe si hubo preguntas que se descartaron por tener errores.
-Las reglas 5 (acepta en preguntas abiertas) y 6 (puntos mayores a 0) son
-del Sprint 3 (HU-03 y HU-04).
+Los puntos negativos (puntos -2) también los marca el sintáctico, porque la
+gramática solo acepta un número sin signo después de puntos.
 """
 
 from .errores import Error
@@ -38,6 +40,9 @@ def validar(cuestionario: Cuestionario) -> list[Error]:
             _validar_opcion(pregunta, error)
         elif pregunta.tipo == "vf":
             _validar_vf(pregunta, error)
+        elif pregunta.tipo == "abierta":
+            _validar_abierta(pregunta, error)
+        _validar_puntos(pregunta, error)
 
     return errores
 
@@ -67,4 +72,30 @@ def _validar_vf(pregunta: Pregunta, error) -> None:
             pregunta.linea, pregunta.columna,
             "la pregunta de verdadero o falso no tiene respuesta. "
             "Agrega una línea respuesta verdadero o respuesta falso.",
+        )
+
+
+def _validar_abierta(pregunta: Pregunta, error) -> None:
+    # Regla 5 (HU-03 CA2).
+    if not pregunta.aceptadas:
+        error(
+            pregunta.linea, pregunta.columna,
+            "la pregunta abierta no tiene respuestas aceptadas. "
+            'Agrega una línea acepta "respuesta" con al menos una.',
+        )
+    elif any(not texto.strip() for texto in pregunta.aceptadas):
+        # Una respuesta vacía nunca se podría contestar, porque el intérprete
+        # no deja pasar una respuesta en blanco.
+        error(
+            pregunta.linea, pregunta.columna,
+            "una de las respuestas aceptadas está vacía. Escribe la respuesta entre las comillas.",
+        )
+
+
+def _validar_puntos(pregunta: Pregunta, error) -> None:
+    # Regla 6 (HU-04 CA3). Los negativos ya los marcó el sintáctico.
+    if pregunta.puntos <= 0:
+        error(
+            pregunta.linea, pregunta.columna,
+            f"la pregunta vale {pregunta.puntos} puntos y tiene que valer al menos 1.",
         )

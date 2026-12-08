@@ -112,3 +112,16 @@ Al programar el núcleo se ajustaron algunos detalles. Se avisaron en el grupo y
 | `analizar` devuelve `None` solo si el archivo está vacío; si hay errores devuelve el cuestionario incompleto. | Para que el validador revise las preguntas que sí se leyeron bien y se muestren todos los errores juntos. |
 | Nueva función `procesar(texto, archivo)` en `cuestiona/__init__.py`. | Junta las tres partes (léxico, sintáctico y validador) y devuelve `(Cuestionario, list[Error])` ordenados por línea. Es lo que van a usar el intérprete y los exportadores. |
 | Token `ERROR` en el analizador léxico. | Marca que una línea no se pudo leer completa para que el sintáctico la salte sin dar más errores. |
+
+## 7. Cambios en el Sprint 3
+
+Al programar el intérprete se completó lo que quedaba del contrato de la sección 4. Se revisaron en la Sprint Review del 06/12/2026.
+
+| Cambio | Por qué |
+|---|---|
+| `aplicar(cuestionario, entrada, salida)` está en `src/cuestiona/interprete.py`. `entrada` es cualquier objeto con `readline()` y `salida` cualquiera donde se pueda escribir con `print`. | En la consola son el teclado y la pantalla; en las pruebas son textos (`io.StringIO`), así se prueba sin que alguien escriba. |
+| `Resultado` tiene `obtenido`, `total`, `por_seccion` y `falladas`, como decía la sección 4. `por_seccion` es una lista de `ResultadoSeccion` (`nombre`, `obtenido`, `total`) en el orden del archivo, y `falladas` una lista de `Fallada` (`numero`, `pregunta`, `respuesta_dada`, `respuesta_correcta`). | Una lista conserva el orden de las secciones para mostrarlas igual que en el archivo. |
+| Si la entrada se acaba antes de terminar, `aplicar` lanza `EntradaTerminada`. | La consola la atrapa y muestra un mensaje en vez de un error de Python. |
+| Nuevas funciones `normalizar(texto)` y `es_aceptada(respuesta, aceptadas)` en `interprete.py`. | Es la comparación flexible de la HU-03 CA3. El exportador HTML de la HU-08 puede usar la misma idea. |
+| `Seccion.total_puntos()` y `Cuestionario.total_puntos()` en `modelo.py`. | Los usan `revisar` (total, HU-04 CA4) y el intérprete (puntaje por sección, HU-04 CA7). |
+| `main(argv, salida, entrada)` en `cli.py` recibe también la entrada. | Para las pruebas de integración de `cuestiona aplicar` con respuestas grabadas (`ejemplos/aplicar/`). |

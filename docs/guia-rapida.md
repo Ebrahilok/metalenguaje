@@ -9,11 +9,14 @@ Desde la carpeta `metalenguaje`, en PowerShell:
 ```powershell
 $env:PYTHONPATH="src"
 py -m cuestiona revisar mi-examen.cst
+py -m cuestiona aplicar mi-examen.cst
 ```
 
-- Si está bien, dice el título y cuántas preguntas y secciones encontró.
+- `revisar` dice si el archivo está bien escrito. Si está bien, muestra el título, cuántas preguntas y secciones encontró y cuántos puntos vale en total.
 - Si tiene errores, los muestra todos con `archivo:línea:columna: mensaje` y al final cuántos fueron.
-- Por ahora solo existe `revisar`. `aplicar` (contestar el cuestionario) llega en el Sprint 3 y `exportar` en el Sprint 4.
+- `aplicar` hace las preguntas una por una en la consola. En las de opción se contesta con la letra (`a`, `b`, `c`...), en las de verdadero o falso con `v` o `f`, y en las abiertas se escribe la respuesta. Al final muestra la calificación, los puntos de cada sección y las preguntas que estuvieron mal con su respuesta correcta.
+- Si el archivo tiene errores, `aplicar` no lo aplica y muestra los errores.
+- `exportar` (JSON y HTML) llega en el Sprint 4.
 
 ## 2. Reglas generales
 
@@ -67,7 +70,8 @@ pregunta vf "Un comentario se vuelve un token."
 
 **Respuesta abierta** (`abierta`)
 
-- Lleva una línea `acepta` con una o más respuestas entre comillas, separadas por coma.
+- Lleva una línea `acepta` con una o más respuestas entre comillas, separadas por coma. Es obligatoria.
+- Al aplicar, la respuesta del alumno se compara sin importar mayúsculas, acentos ni espacios de más: si pusiste `"expresiones regulares"`, también se acepta `Expresiones Regulares` o `expresiónes  regulares`. Lo que sí hay que poner son las formas distintas de decirlo (por ejemplo `"regex"`).
 
 ```text
 pregunta abierta "¿Qué significan las siglas DSL?"
@@ -82,7 +86,8 @@ pregunta abierta "¿Qué significan las siglas DSL?"
 - [ ] Todos los textos tienen sus **dos** comillas.
 - [ ] Cada pregunta `opcion` tiene 2 o más opciones y solo una `*`.
 - [ ] Cada pregunta `vf` tiene `respuesta verdadero` o `respuesta falso`, una sola vez.
-- [ ] Después de `puntos` va un número entero, como `puntos 3` (no `puntos dos`).
+- [ ] Cada pregunta `abierta` tiene una línea `acepta` y ninguna respuesta está vacía (`""`).
+- [ ] Después de `puntos` va un número entero mayor a 0, como `puntos 3` (no `puntos dos`, `puntos 0` ni `puntos -1`).
 - [ ] Ninguna palabra clave tiene acento ni mayúscula (`seccion`, no `Sección`).
 - [ ] Las opciones, `respuesta`, `acepta` y `explicacion` van debajo de su pregunta.
 - [ ] No hay `¿` ni `?` fuera de las comillas.
@@ -108,10 +113,25 @@ pregunta abierta "¿Con qué se reconocen los tokens?"
   acepta "expresiones regulares", "regex"
 ```
 
-Resultado:
+Resultado de `revisar`:
 
 ```text
 Se encontraron 3 preguntas en 2 secciones.
+En total vale 4 puntos.
+```
+
+Así se ve el final de `aplicar` con ese mismo archivo, si el alumno se equivocó en la pregunta 2:
+
+```text
+Resultado
+  General: 1 de 1 punto
+  Análisis léxico: 1 de 3 puntos
+Calificación: 2 de 4 puntos (50%).
+
+Preguntas que tuviste mal:
+  2. ¿Qué hace el analizador léxico?
+     Contestaste: b) Ejecuta el programa
+     Respuesta correcta: a) Separa el texto en tokens
 ```
 
 ## 7. Errores comunes y cómo arreglarlos
@@ -131,5 +151,10 @@ Se encontraron 3 preguntas en 2 secciones.
 | `no se reconoce el carácter '¿'` | Ese texto tiene que ir dentro de comillas. |
 | `esta línea tiene que ir debajo de una pregunta` | La opción o respuesta quedó sin pregunta arriba. |
 | `las opciones con * o - solo van en preguntas de tipo opcion` | Cambia el tipo de la pregunta o quita las opciones. |
+| `la pregunta abierta no tiene respuestas aceptadas` | Agrega debajo `acepta "respuesta"`. |
+| `una de las respuestas aceptadas está vacía` | Escribe algo entre las comillas o quita esa respuesta. |
+| `la pregunta vale 0 puntos y tiene que valer al menos 1` | Cambia a `puntos 1` o más, o quita `puntos` para que valga 1. |
+| `los puntos no pueden ser negativos` | Quita el signo `-`. |
+| `El cuestionario no se puede aplicar hasta que se corrijan los errores.` | Arregla los errores que aparecen arriba de ese mensaje y vuelve a correr `aplicar`. |
 
 Más ejemplos, bien y mal escritos, en `ejemplos/validos/` y `ejemplos/invalidos/`.

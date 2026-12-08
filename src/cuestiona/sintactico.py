@@ -265,6 +265,11 @@ class _Analizador:
             # puntos = "puntos" , ENTERO ;
             linea.avanzar()
             numero = linea.actual()
+            if numero.tipo == MARCA and numero.valor == "-":
+                # El léxico separa "-2" en una marca y un número (HU-04 CA3).
+                raise _ErrorDeLinea(
+                    numero, "los puntos no pueden ser negativos. Escribe un número mayor a 0."
+                )
             if numero.tipo != ENTERO:
                 raise _ErrorDeLinea(
                     numero, f"después de puntos va un número entero, se encontró {_describir(numero)}."

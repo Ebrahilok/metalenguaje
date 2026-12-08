@@ -1,10 +1,10 @@
 # Semántica de Cuestiona
 
-**Sprint:** 2 (27 de noviembre al 3 de diciembre de 2026)
+**Sprint:** 2 (27 de noviembre al 3 de diciembre de 2026), actualizado en el Sprint 3 (4 al 6 de diciembre de 2026)
 **Responsables:** Ebrahim Ali y Xavier Estavillo Servin
 **Revisó:** Rey David Ayala Noriega
 
-La [especificación](especificacion-v0.2.md) dice cómo se escribe un archivo `.cst`. Este documento dice **qué significa** cada cosa que se escribe, o sea qué pieza del cuestionario se crea y qué reglas tiene que cumplir. Lo que aquí se describe es lo que hace el prototipo del Sprint 2 (`cuestiona revisar`); cuando una parte todavía no está programada se dice en qué sprint entra.
+La [especificación](especificacion-v0.2.md) dice cómo se escribe un archivo `.cst`. Este documento dice **qué significa** cada cosa que se escribe, o sea qué pieza del cuestionario se crea y qué reglas tiene que cumplir. Lo que aquí se describe es lo que hace el prototipo del Sprint 3 (`cuestiona revisar` y `cuestiona aplicar`); cuando una parte todavía no está programada se dice en qué sprint entra. Lo que se agregó en el Sprint 3 está en las secciones 3.3, 6 y 7.
 
 ## 1. Cómo se procesa un archivo
 
@@ -22,13 +22,13 @@ Los errores de las tres partes se juntan, se ordenan por línea y se muestran to
 |---|---|---|---|
 | `cuestionario "T"` | Crea el cuestionario con el título T. Tiene que ser la primera línea útil del archivo. | El título no puede estar vacío ni ser solo espacios. Solo puede haber una línea `cuestionario`. | HU-01 |
 | `aleatorio` | Marca el cuestionario para que al aplicarlo las preguntas y opciones salgan en desorden. | Si no se escribe, el orden es el del archivo. En el Sprint 2 solo se guarda; se usa en el Sprint 4. | HU-07 |
-| `seccion "S"` | Empieza una sección llamada S. Todas las preguntas que siguen pertenecen a ella hasta la siguiente `seccion`. | Las preguntas que van antes de la primera sección quedan en una sección llamada "General". Si no hay preguntas sueltas, "General" no se crea. | HU-04 |
+| `seccion "S"` | Empieza una sección llamada S. Todas las preguntas que siguen pertenecen a ella hasta la siguiente `seccion`. | Las preguntas que van antes de la primera sección quedan en una sección llamada "General". Si no hay preguntas sueltas, "General" no se crea. Al aplicar, cada sección da su propio puntaje. | HU-04 |
 | `pregunta TIPO "E"` | Crea una pregunta del tipo indicado con el enunciado E y la agrega a la sección actual. | El tipo solo puede ser `opcion`, `vf` o `abierta`. | HU-02, HU-03 |
-| `puntos N` | La pregunta vale N puntos. | Si no se escribe, vale 1. En el Sprint 3 se agrega la regla de que N sea mayor a 0. | HU-04 |
+| `puntos N` | La pregunta vale N puntos. | Si no se escribe, vale 1. N tiene que ser mayor a 0. El total del cuestionario es la suma de los puntos de todas las preguntas. | HU-04 |
 | `* "X"` | Agrega la opción X a la pregunta y la marca como **correcta**. | Solo en preguntas `opcion`. Tiene que haber exactamente una. | HU-02 |
 | `- "X"` | Agrega la opción X como **incorrecta**. | Solo en preguntas `opcion`. Junto con las `*` tiene que haber al menos 2 opciones. | HU-02 |
 | `respuesta verdadero` / `respuesta falso` | Guarda cuál es la respuesta correcta de una pregunta de verdadero o falso. | Solo en preguntas `vf`, una sola vez y es obligatoria. | HU-02 |
-| `acepta "a", "b"` | Guarda las respuestas que se dan por buenas en una pregunta abierta. | Solo en preguntas `abierta`. En el Sprint 3 se agrega que sea obligatoria y la comparación flexible. | HU-03 |
+| `acepta "a", "b"` | Guarda las respuestas que se dan por buenas en una pregunta abierta. | Solo en preguntas `abierta`. Es obligatoria y ninguna respuesta puede estar vacía. Al comparar se ignoran mayúsculas, acentos y espacios de más (sección 6). | HU-03 |
 | `explicacion "X"` | Guarda un texto que se le muestra al alumno si contesta mal. | Cualquier tipo de pregunta, una sola vez. Se usa en el Sprint 4. | HU-07 |
 | `# ...` | Comentario: todo lo que sigue se ignora. | Un `#` dentro de comillas sí es parte del texto. | HU-01 |
 
@@ -36,7 +36,7 @@ Las líneas que van debajo de una pregunta (opciones, `respuesta`, `acepta` y `e
 
 ## 3. Reglas que se revisan y sus mensajes
 
-Estos son todos los mensajes que puede dar el prototipo. Todos se muestran como `archivo:línea:columna: mensaje` y al final se dice cuántos errores hubo (HU-05).
+Estos son todos los mensajes que puede dar `cuestiona revisar`. Todos se muestran como `archivo:línea:columna: mensaje` y al final se dice cuántos errores hubo (HU-05).
 
 ### 3.1 Errores al leer el texto (analizador léxico)
 
@@ -60,6 +60,7 @@ Estos son todos los mensajes que puede dar el prototipo. Todos se muestran como 
 | `respuesta` con otro valor | `la respuesta solo puede ser verdadero o falso, se encontró 'si'.` |
 | Línea de detalle en el tipo equivocado | `las opciones con * o - solo van en preguntas de tipo opcion.` (y parecidos para `respuesta` y `acepta`) |
 | `respuesta` o `explicacion` repetida | `esta pregunta ya tiene una respuesta.` / `esta pregunta ya tiene una explicación.` |
+| `puntos` con número negativo (`puntos -2`) | `los puntos no pueden ser negativos. Escribe un número mayor a 0.` |
 | Línea de detalle sin pregunta arriba | `esta línea tiene que ir debajo de una pregunta.` |
 | Algo de más al final de una línea | `sobra ... en esta línea.` |
 | Otra línea `cuestionario` | `el archivo ya tiene título; cuestionario solo va en la primera línea.` |
@@ -74,6 +75,11 @@ Estos son todos los mensajes que puede dar el prototipo. Todos se muestran como 
 | Ninguna opción con `*` (regla 3) | `la pregunta no tiene ninguna opción correcta. Marca la correcta con * en vez de -.` |
 | Más de una opción con `*` (regla 3) | `la pregunta tiene 2 opciones marcadas con * y solo una puede ser la correcta.` |
 | Pregunta `vf` sin respuesta (regla 4) | `la pregunta de verdadero o falso no tiene respuesta. Agrega una línea respuesta verdadero o respuesta falso.` |
+| Pregunta `abierta` sin `acepta` (regla 5, Sprint 3) | `la pregunta abierta no tiene respuestas aceptadas. Agrega una línea acepta "respuesta" con al menos una.` |
+| Una respuesta de `acepta` vacía (regla 5, Sprint 3) | `una de las respuestas aceptadas está vacía. Escribe la respuesta entre las comillas.` |
+| `puntos 0` (regla 6, Sprint 3) | `la pregunta vale 0 puntos y tiene que valer al menos 1.` |
+
+Los puntos negativos se marcan en el analizador sintáctico y no aquí, porque la gramática solo acepta un número sin signo después de `puntos`. Para el docente no hay diferencia: el mensaje dice lo mismo con palabras sencillas.
 
 ## 4. Qué pasa cuando hay un error
 
@@ -85,13 +91,42 @@ El analizador no se detiene en el primer error (HU-05 CA3). Cuando una línea ti
 
 ## 5. Resultado cuando no hay errores
 
-`cuestiona revisar` muestra el título y cuántas preguntas y secciones encontró (HU-01 CA3):
+`cuestiona revisar` muestra el título, cuántas preguntas y secciones encontró (HU-01 CA3) y cuánto vale en total (HU-04 CA4):
 
 ```text
 $ cuestiona revisar ejemplos/validos/03-repaso-completo.cst
 ejemplos/validos/03-repaso-completo.cst: el cuestionario "Repaso de Procesadores de Lenguajes" no tiene errores.
 Se encontraron 4 preguntas en 3 secciones.
+En total vale 5 puntos.
 ```
+
+## 6. Cómo se compara una respuesta abierta (Sprint 3)
+
+Antes de comparar, la respuesta del alumno y cada respuesta de `acepta` se pasan por la misma "limpieza" (`normalizar` en `src/cuestiona/interprete.py`):
+
+1. Todo se pasa a minúsculas.
+2. Se quitan los acentos (`á` queda como `a`). La `ñ` se respeta, porque no es un acento: `año` y `ano` son palabras diferentes.
+3. Se quitan los espacios del inicio y del final, y varios espacios seguidos quedan como uno solo.
+
+La respuesta es correcta si queda igual a cualquiera de las de `acepta` (HU-03 CA1 y CA3). Por ejemplo, con `acepta "expresiones regulares", "regex"` se aceptan `Expresiones Regulares`, `expresiónes  regulares` y `REGEX`, pero no `expresion regular`: las formas distintas de decirlo las tiene que escribir el docente.
+
+## 7. Qué hace `cuestiona aplicar` (Sprint 3)
+
+El intérprete (`src/cuestiona/interprete.py`) solo trabaja con un cuestionario que pasó las tres revisiones sin errores. Si hay errores, los muestra igual que `revisar` y agrega `El cuestionario no se puede aplicar hasta que se corrijan los errores.` (HU-06 CA5).
+
+| Momento | Qué pasa | Historia |
+|---|---|---|
+| Inicio | Muestra el título, cuántas preguntas tiene y cuánto vale en total. | HU-06 |
+| Cada pregunta | Muestra `Pregunta N de M (sección S, P puntos)`, el enunciado y, si es de opción, las opciones con letra (`a)`, `b)`...). Si es `vf`, muestra `v) verdadero` y `f) falso`. | HU-06 CA1 |
+| Respuesta de opción | Se escribe la letra, en mayúscula o minúscula. Si no es una letra de las opciones, se vuelve a preguntar. | HU-06 CA2 |
+| Respuesta de `vf` | Se escribe `v`, `f`, `verdadero` o `falso`. Otra cosa se vuelve a preguntar. | HU-06 CA2 |
+| Respuesta abierta | Cualquier texto que no esté vacío; se compara como dice la sección 6. Si está vacía se vuelve a preguntar. | HU-03 CA3 |
+| Calificación | Una pregunta bien suma todos sus puntos y una mal suma 0. No hay puntos parciales. | HU-04 CA1 |
+| Final | Muestra los puntos de cada sección, la calificación total con porcentaje y las preguntas que estuvieron mal con lo que contestó el alumno y la respuesta correcta. | HU-06 CA3 y CA4, HU-04 CA7 |
+
+Las preguntas salen en el orden del archivo aunque el cuestionario diga `aleatorio`, y la `explicacion` todavía no se muestra. Las dos cosas son de la HU-07 (Sprint 4).
+
+Si la entrada se termina antes de contestar todo (por ejemplo, con Ctrl+Z en Windows), el programa dice `Se terminó la entrada antes de contestar todas las preguntas.` y termina con código 1. Con Ctrl+C dice `Se canceló el cuestionario.`
 
 ## Referencias
 
