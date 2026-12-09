@@ -21,7 +21,7 @@ Se terminó todo lo comprometido. Las reglas de puntos mayores a 0 y de `acepta`
 
 ## Comentarios de la "cliente" (docente)
 
-[Completar: comentarios de la profesora sobre la especificación v0.1 o sobre este prototipo, si los dio.]
+La docente no estuvo en la reunión y en este sprint no recibimos comentarios suyos sobre el prototipo.
 
 ## Cambios al Product Backlog
 

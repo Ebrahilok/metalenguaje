@@ -19,9 +19,9 @@ Se tomaron las tres historias que quedan en el Product Backlog. Con esto se cump
 | HU-08 | Exportar el cuestionario a JSON y HTML | 8 | Rey David Ayala Noriega (JSON) y Ebrahim Ali (HTML) |
 | HU-07 | Retroalimentación y orden aleatorio | 5 | Jesus Armando Molina Garcia y Xavier Estavillo Servin |
 
-**Puntos comprometidos:** 16, que son todos los que quedan del Product Backlog.
+**Puntos comprometidos:** 16.
 
-[Completar: si la HU-10 no se cerró en el Sprint 3, agregarla aquí (3 puntos, Ebrahim Ali) con la fecha acordada para la sesión con la docente.]
+La HU-10 (3 puntos) no se cerró en el Sprint 3. No la metimos como compromiso de este sprint porque depende de que la docente tenga una fecha libre y eso no lo controla el equipo. Ebrahim se encarga de buscar el espacio con ella, y si la sesión se hace se anota en la Review.
 
 ## Acuerdos
 

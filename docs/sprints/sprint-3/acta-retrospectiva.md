@@ -10,7 +10,7 @@
 | Dividir cada historia en tareas pequeñas para que el burndown baje desde el primer día | Sí: el primer día se terminaron la HU-03 y la HU-04 y el burndown bajó de 19 a 11 |
 | Escribir primero el mensaje de error en español y después el código que lo genera | Sí: los mensajes de las reglas 5 y 6 se acordaron en el grupo antes de programarlos |
 | Preparar un cuestionario de 10 preguntas para la validación con la docente (HU-10) | Sí: `ejemplos/validos/05-validacion-docente.cst`, con 12 preguntas |
-| Crear el tablero en GitHub Projects (pendiente desde el Sprint 1) | [Completar: sí o no, y enlace al tablero] |
+| Crear el tablero en GitHub Projects (pendiente desde el Sprint 1) | No: el avance se siguió llevando en el sprint backlog y en las actas |
 
 ## ¿Qué salió bien?
 

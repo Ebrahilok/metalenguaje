@@ -7,7 +7,7 @@
 
 | Acción | ¿Se cumplió? |
 |---|---|
-| Agendar la sesión con la docente desde el Planning si la HU-10 no se cerró | [Completar] |
+| Agendar la sesión con la docente desde el Planning si la HU-10 no se cerró | No: se buscó un espacio con ella pero no se consiguió antes del cierre |
 | Partir la HU-08 en JSON y HTML para que no se junte todo el último día | Sí: el JSON quedó el 09/12 y la página el 11/12 |
 | Explicar en el manual cómo guardar la salida en UTF-8 en Windows | Sí: está en las preguntas frecuentes del manual |
 
@@ -35,7 +35,7 @@
 
 **Lo que haríamos diferente**
 
-- Crear el tablero de GitHub Projects desde la Semana 0. [Completar: si al final se creó o no.]
+- Crear el tablero de GitHub Projects desde la Semana 0. Al final nunca lo creamos y todo el seguimiento quedó en las actas, que funcionó pero era más lento de actualizar.
 - Agendar la validación con la docente desde el principio del proyecto, no al final.
 - Hacer sprints de la misma duración; los de tres días se sintieron muy apretados.
 
@@ -49,4 +49,4 @@ Ya no hay otro sprint, pero estas ideas quedan anotadas por si el proyecto sigue
 | Puntos parciales o penalización por respuesta incorrecta | Lo notamos al programar la calificación (HU-04 y HU-06) |
 | Aceptar pequeños errores de dedo en las respuestas abiertas | Lo notamos en la HU-03 |
 | Un editor con colores para los archivos `.cst` | Idea del equipo |
-| [Completar: lo que pida la docente] | Comentarios de la docente |
+| Hacer la sesión de la HU-10 y pasar sus comentarios a nuevas historias | HU-10, que quedó pendiente |

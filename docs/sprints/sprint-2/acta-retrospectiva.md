@@ -7,7 +7,7 @@
 
 | Acción | ¿Se cumplió? |
 |---|---|
-| Crear el tablero en GitHub Projects | [Completar: sí o no, y enlace al tablero] |
+| Crear el tablero en GitHub Projects | No: seguimos llevando el avance en el sprint backlog y en las actas de cada sprint |
 | Avisar en el grupo los cambios a la especificación | Sí, se anotaron en la versión 0.2 |
 | Subir avances a una rama desde el primer día | En parte: HU-01 se subió desde el lunes, las otras dos hasta el martes |
 | Cada Pull Request lo revisa alguien distinto | Sí |
