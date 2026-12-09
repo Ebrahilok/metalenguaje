@@ -9,15 +9,18 @@ Lee y escribe en los objetos que se le pasan (entrada y salida) en lugar de
 usar input() y print() directo. En la consola son el teclado y la pantalla;
 en las pruebas son textos, así se puede probar sin que alguien escriba.
 
-En el Sprint 3 las preguntas salen en el orden del archivo y no se muestra
-la explicación. El orden aleatorio y la explicación son de la HU-07
-(Sprint 4).
+Si el cuestionario dice "aleatorio", las preguntas de cada sección y las
+opciones de cada pregunta salen en desorden; las secciones se quedan en su
+orden para que el puntaje por sección se siga entendiendo. Si el alumno
+contesta mal una pregunta que tiene explicacion, se le muestra en ese
+momento (HU-07, Sprint 4).
 """
 
+import random
 import unicodedata
 from dataclasses import dataclass, field
 
-from .modelo import Cuestionario, Pregunta
+from .modelo import Cuestionario, Opcion, Pregunta
 
 LETRAS = "abcdefghijklmnopqrstuvwxyz"
 _VERDADERO = ("v", "verdadero")
@@ -88,10 +91,14 @@ def _puntos(n: int) -> str:
     return f"{n} punto" if n == 1 else f"{n} puntos"
 
 
-def respuesta_correcta(pregunta: Pregunta) -> str:
-    """Cómo se le muestra al estudiante la respuesta correcta (HU-06 CA4)."""
+def respuesta_correcta(pregunta: Pregunta, opciones: list[Opcion] | None = None) -> str:
+    """Cómo se le muestra al estudiante la respuesta correcta (HU-06 CA4).
+
+    opciones es el orden en que se le mostraron las opciones; si no se da,
+    es el orden del archivo.
+    """
     if pregunta.tipo == "opcion":
-        for letra, opcion in zip(LETRAS, pregunta.opciones):
+        for letra, opcion in zip(LETRAS, opciones or pregunta.opciones):
             if opcion.correcta:
                 return f"{letra}) {opcion.texto}"
     if pregunta.tipo == "vf":
@@ -102,11 +109,16 @@ def respuesta_correcta(pregunta: Pregunta) -> str:
     return texto
 
 
-def aplicar(cuestionario: Cuestionario, entrada, salida) -> Resultado:
+def aplicar(cuestionario: Cuestionario, entrada, salida, azar: random.Random | None = None) -> Resultado:
     """Hace las preguntas y devuelve el Resultado.
 
-    Lanza EntradaTerminada si la entrada se acaba antes de terminar.
+    azar sirve para revolver las preguntas cuando el cuestionario dice
+    aleatorio. Las pruebas le pasan uno con semilla fija para que el orden
+    salga siempre igual. Lanza EntradaTerminada si la entrada se acaba antes
+    de terminar.
     """
+    if cuestionario.aleatorio and azar is None:
+        azar = random.Random()
 
     def escribir(texto: str = "", fin: str = "\n") -> None:
         print(texto, end=fin, file=salida, flush=True)
@@ -134,7 +146,7 @@ def aplicar(cuestionario: Cuestionario, entrada, salida) -> Resultado:
     numero = 0
     for seccion in cuestionario.secciones:
         obtenido_seccion = 0
-        for pregunta in seccion.preguntas:
+        for pregunta, opciones in _en_orden(seccion.preguntas, cuestionario.aleatorio, azar):
             numero += 1
             escribir()
             escribir(
@@ -142,12 +154,15 @@ def aplicar(cuestionario: Cuestionario, entrada, salida) -> Resultado:
                 f"(sección {seccion.nombre}, {_puntos(pregunta.puntos)})"
             )
             escribir(pregunta.enunciado)
-            dada, bien = _preguntar(pregunta, escribir, leer)
+            dada, bien = _preguntar(pregunta, opciones, escribir, leer)
             if bien:
                 obtenido_seccion += pregunta.puntos
             else:
+                if pregunta.explicacion:
+                    # HU-07 CA1: solo cuando contestó mal y hay explicación.
+                    escribir(f"Explicación: {pregunta.explicacion}")
                 resultado.falladas.append(
-                    Fallada(numero, pregunta, dada, respuesta_correcta(pregunta))
+                    Fallada(numero, pregunta, dada, respuesta_correcta(pregunta, opciones))
                 )
         resultado.obtenido += obtenido_seccion
         resultado.por_seccion.append(
@@ -158,20 +173,37 @@ def aplicar(cuestionario: Cuestionario, entrada, salida) -> Resultado:
     return resultado
 
 
-def _preguntar(pregunta: Pregunta, escribir, leer) -> tuple[str, bool]:
+def _en_orden(preguntas: list[Pregunta], aleatorio: bool, azar):
+    """Devuelve (pregunta, opciones) en el orden en que se van a mostrar.
+
+    Sin aleatorio es el orden del archivo (HU-07 CA6). Con aleatorio se
+    revuelven copias de las listas; el cuestionario no se modifica.
+    """
+    orden = list(preguntas)
+    if aleatorio:
+        azar.shuffle(orden)
+    for pregunta in orden:
+        opciones = list(pregunta.opciones)
+        if aleatorio:
+            azar.shuffle(opciones)
+        yield pregunta, opciones
+
+
+def _preguntar(pregunta: Pregunta, opciones: list[Opcion], escribir, leer) -> tuple[str, bool]:
     """Hace una pregunta hasta que la respuesta sea válida (HU-06 CA2).
 
     Devuelve lo que contestó el estudiante (como se le muestra al final) y
     si estuvo bien.
     """
     if pregunta.tipo == "opcion":
-        letras = LETRAS[: len(pregunta.opciones)]
-        for letra, opcion in zip(letras, pregunta.opciones):
+        letras = LETRAS[: len(opciones)]
+        for letra, opcion in zip(letras, opciones):
             escribir(f"  {letra}) {opcion.texto}")
         while True:
             respuesta = leer().lower().rstrip(")")
             if len(respuesta) == 1 and respuesta in letras:
-                opcion = pregunta.opciones[letras.index(respuesta)]
+                # HU-07 CA5: se califica con la opción que vio, no con su lugar en el archivo.
+                opcion = opciones[letras.index(respuesta)]
                 return f"{respuesta}) {opcion.texto}", opcion.correcta
             escribir(f"Escribe solo la letra de una opción, de la a a la {letras[-1]}.")
 
@@ -213,3 +245,5 @@ def _mostrar_resultado(resultado: Resultado, escribir) -> None:
         escribir(f"  {fallada.numero}. {fallada.pregunta.enunciado}")
         escribir(f"     Contestaste: {fallada.respuesta_dada}")
         escribir(f"     Respuesta correcta: {fallada.respuesta_correcta}")
+        if fallada.pregunta.explicacion:
+            escribir(f"     Explicación: {fallada.pregunta.explicacion}")

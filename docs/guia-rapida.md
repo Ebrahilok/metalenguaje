@@ -1,6 +1,6 @@
 # Guía rápida de Cuestiona
 
-Una hoja de consulta para escribir un cuestionario `.cst` sin errores. El manual completo llega en el Sprint 4 (HU-09).
+Una hoja de consulta para escribir un cuestionario `.cst` sin errores. Todo con más detalle, ejemplos y preguntas frecuentes está en el [manual de usuario](manual-de-usuario.md).
 
 ## 1. Cómo correrlo
 
@@ -10,13 +10,15 @@ Desde la carpeta `metalenguaje`, en PowerShell:
 $env:PYTHONPATH="src"
 py -m cuestiona revisar mi-examen.cst
 py -m cuestiona aplicar mi-examen.cst
+py -m cuestiona exportar mi-examen.cst
 ```
 
 - `revisar` dice si el archivo está bien escrito. Si está bien, muestra el título, cuántas preguntas y secciones encontró y cuántos puntos vale en total.
 - Si tiene errores, los muestra todos con `archivo:línea:columna: mensaje` y al final cuántos fueron.
 - `aplicar` hace las preguntas una por una en la consola. En las de opción se contesta con la letra (`a`, `b`, `c`...), en las de verdadero o falso con `v` o `f`, y en las abiertas se escribe la respuesta. Al final muestra la calificación, los puntos de cada sección y las preguntas que estuvieron mal con su respuesta correcta.
 - Si el archivo tiene errores, `aplicar` no lo aplica y muestra los errores.
-- `exportar` (JSON y HTML) llega en el Sprint 4.
+- `exportar` crea `mi-examen.json` y `mi-examen.html` en la misma carpeta. La página se abre con doble clic, el alumno la contesta y presiona Calificar; las respuestas correctas no se ven en el código de la página. El JSON sí las tiene, no se lo compartas a los alumnos.
+- Con errores, ni `aplicar` ni `exportar` hacen nada.
 
 ## 2. Reglas generales
 
@@ -34,7 +36,7 @@ py -m cuestiona aplicar mi-examen.cst
 | Palabra | Cómo se escribe | Para qué sirve |
 |---|---|---|
 | `cuestionario` | `cuestionario "Título"` | Título del cuestionario. Va en la **primera línea** y solo una vez. |
-| `aleatorio` | `cuestionario "Título" aleatorio` | Las preguntas saldrán en desorden (se usa en el Sprint 4). Es opcional. |
+| `aleatorio` | `cuestionario "Título" aleatorio` | Las preguntas y opciones salen en desorden al aplicar. Es opcional. Con `aplicar ... --semilla 7` el desorden sale siempre igual. |
 | `seccion` | `seccion "Nombre"` | Agrupa las preguntas que siguen. Es opcional. |
 | `pregunta` | `pregunta TIPO "Enunciado"` | Empieza una pregunta. El tipo es `opcion`, `vf` o `abierta`. |
 | `puntos` | `... "Enunciado" puntos 2` | Cuánto vale la pregunta. Va al final de la línea de la pregunta. Si no se pone, vale 1. |
@@ -42,7 +44,7 @@ py -m cuestiona aplicar mi-examen.cst
 | `-` | `- "Texto"` | Opción **incorrecta** de una pregunta `opcion`. |
 | `respuesta` | `respuesta verdadero` o `respuesta falso` | Respuesta de una pregunta `vf`. |
 | `acepta` | `acepta "resp 1", "resp 2"` | Respuestas válidas de una pregunta `abierta`, separadas por coma. |
-| `explicacion` | `explicacion "Texto"` | Lo que verá el alumno si se equivoca. Es opcional y puede ir en cualquier tipo. |
+| `explicacion` | `explicacion "Texto"` | Lo que ve el alumno si se equivoca (en la consola y en la página). Es opcional y puede ir en cualquier tipo. |
 | `#` | `# nota` | Comentario. |
 
 ## 4. Cómo escribir cada tipo de pregunta

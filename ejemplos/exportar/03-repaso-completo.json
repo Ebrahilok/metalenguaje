@@ -1,0 +1,82 @@
+{
+  "titulo": "Repaso de Procesadores de Lenguajes",
+  "aleatorio": true,
+  "total_puntos": 5,
+  "secciones": [
+    {
+      "nombre": "General",
+      "total_puntos": 1,
+      "preguntas": [
+        {
+          "tipo": "vf",
+          "enunciado": "EBNF sirve para escribir reglas de un lenguaje.",
+          "puntos": 1,
+          "respuesta": true,
+          "explicacion": null,
+          "linea": 4
+        }
+      ]
+    },
+    {
+      "nombre": "Análisis léxico",
+      "total_puntos": 3,
+      "preguntas": [
+        {
+          "tipo": "opcion",
+          "enunciado": "¿Qué hace el analizador léxico?",
+          "puntos": 2,
+          "opciones": [
+            {
+              "texto": "Separa el texto en tokens",
+              "correcta": true
+            },
+            {
+              "texto": "Ejecuta el programa",
+              "correcta": false
+            },
+            {
+              "texto": "Dibuja la interfaz",
+              "correcta": false
+            }
+          ],
+          "explicacion": null,
+          "linea": 9
+        },
+        {
+          "tipo": "abierta",
+          "enunciado": "¿Con qué se reconocen los tokens?",
+          "puntos": 1,
+          "aceptadas": [
+            "expresiones regulares",
+            "regex"
+          ],
+          "explicacion": "Cada token se puede describir con un patrón.",
+          "linea": 14
+        }
+      ]
+    },
+    {
+      "nombre": "Análisis sintáctico",
+      "total_puntos": 1,
+      "preguntas": [
+        {
+          "tipo": "opcion",
+          "enunciado": "¿Qué recibe el analizador sintáctico?",
+          "puntos": 1,
+          "opciones": [
+            {
+              "texto": "El archivo sin leer",
+              "correcta": false
+            },
+            {
+              "texto": "La lista de tokens",
+              "correcta": true
+            }
+          ],
+          "explicacion": "Primero pasa el léxico y luego el sintáctico.",
+          "linea": 20
+        }
+      ]
+    }
+  ]
+}

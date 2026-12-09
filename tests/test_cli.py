@@ -1,6 +1,8 @@
 """Pruebas de integración: el comando "cuestiona revisar" con los archivos de ejemplos/."""
 
 import io
+import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -74,10 +76,10 @@ def test_comando_desconocido():
     assert "No existe el comando 'borrar'" in salida
 
 
-def test_comandos_de_sprints_siguientes():
-    codigo, salida = correr("exportar", "a.cst")
+def test_opcion_que_no_existe():
+    codigo, salida = correr("revisar", "a.cst", "--json")
     assert codigo == 1
-    assert "todavía no está disponible" in salida
+    assert "La opción --json no existe para revisar." in salida
 
 
 # ---------------------------------------------------------------- Sprint 3
@@ -92,10 +94,14 @@ def test_revisar_muestra_el_total_de_puntos():
 
 
 def test_aplicar_con_respuestas_grabadas():
-    # HU-06: la sesión de ejemplos/aplicar/ tiene que salir igual.
+    # HU-06 y HU-07: la sesión de ejemplos/aplicar/ tiene que salir igual.
+    # El repaso dice "aleatorio", por eso se usa siempre la semilla 7.
     entrada = io.StringIO((APLICAR / "03-repaso.respuestas").read_text(encoding="utf-8"))
     salida = io.StringIO()
-    codigo = main(["aplicar", str(EJEMPLOS / "validos" / "03-repaso-completo.cst")], salida, entrada)
+    codigo = main(
+        ["aplicar", str(EJEMPLOS / "validos" / "03-repaso-completo.cst"), "--semilla", "7"],
+        salida, entrada,
+    )
     esperado = (APLICAR / "03-repaso.esperado").read_text(encoding="utf-8")
     assert codigo == 0
     assert salida.getvalue().splitlines() == esperado.splitlines()
@@ -134,3 +140,44 @@ def test_aplicar_con_entrada_incompleta():
 def test_ayuda_incluye_aplicar():
     _, salida = correr("ayuda")
     assert "cuestiona aplicar" in salida
+
+
+# ---------------------------------------------------------------- Sprint 4
+
+def _copiar(tmp_path, carpeta, nombre):
+    destino = tmp_path / nombre
+    shutil.copy(EJEMPLOS / carpeta / nombre, destino)
+    return destino
+
+
+def test_exportar_crea_json_y_html(tmp_path):
+    archivo = _copiar(tmp_path, "validos", "03-repaso-completo.cst")
+    codigo, salida = correr("exportar", str(archivo))
+    assert codigo == 0
+    assert json.loads(archivo.with_suffix(".json").read_text(encoding="utf-8"))["total_puntos"] == 5
+    assert archivo.with_suffix(".html").read_text(encoding="utf-8").startswith("<!DOCTYPE html>")
+    assert f"Se creó {archivo.with_suffix('.json')}." in salida
+
+
+def test_exportar_solo_json(tmp_path):
+    archivo = _copiar(tmp_path, "validos", "01-minimo.cst")
+    codigo, _ = correr("exportar", str(archivo), "--json")
+    assert codigo == 0
+    assert archivo.with_suffix(".json").exists()
+    assert not archivo.with_suffix(".html").exists()
+
+
+def test_exportar_con_errores_no_crea_nada(tmp_path):
+    # HU-08 CA6
+    archivo = _copiar(tmp_path, "invalidos", "05-opciones-incorrectas.cst")
+    codigo, salida = correr("exportar", str(archivo))
+    assert codigo == 1
+    assert "No se creó ningún archivo porque el cuestionario tiene errores." in salida
+    assert not archivo.with_suffix(".json").exists()
+    assert not archivo.with_suffix(".html").exists()
+
+
+def test_aplicar_semilla_sin_numero():
+    codigo, salida = correr("aplicar", "a.cst", "--semilla")
+    assert codigo == 1
+    assert "Después de --semilla va un número" in salida

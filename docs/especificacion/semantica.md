@@ -1,10 +1,10 @@
 # Semántica de Cuestiona
 
-**Sprint:** 2 (27 de noviembre al 3 de diciembre de 2026), actualizado en el Sprint 3 (4 al 6 de diciembre de 2026)
+**Sprint:** 2 (27 de noviembre al 3 de diciembre de 2026), actualizado en el Sprint 3 (4 al 6 de diciembre) y en el Sprint 4 (7 al 13 de diciembre de 2026)
 **Responsables:** Ebrahim Ali y Xavier Estavillo Servin
 **Revisó:** Rey David Ayala Noriega
 
-La [especificación](especificacion-v0.2.md) dice cómo se escribe un archivo `.cst`. Este documento dice **qué significa** cada cosa que se escribe, o sea qué pieza del cuestionario se crea y qué reglas tiene que cumplir. Lo que aquí se describe es lo que hace el prototipo del Sprint 3 (`cuestiona revisar` y `cuestiona aplicar`); cuando una parte todavía no está programada se dice en qué sprint entra. Lo que se agregó en el Sprint 3 está en las secciones 3.3, 6 y 7.
+La [especificación](especificacion-v0.2.md) dice cómo se escribe un archivo `.cst`. Este documento dice **qué significa** cada cosa que se escribe, o sea qué pieza del cuestionario se crea y qué reglas tiene que cumplir. Lo que aquí se describe es lo que hace la versión 1.0 (`cuestiona revisar`, `cuestiona aplicar` y `cuestiona exportar`). Lo que se agregó en el Sprint 3 está en las secciones 3.3, 6 y 7, y lo del Sprint 4 en las secciones 7 y 8.
 
 ## 1. Cómo se procesa un archivo
 
@@ -21,7 +21,7 @@ Los errores de las tres partes se juntan, se ordenan por línea y se muestran to
 | Construcción | Qué crea o qué hace | Valores por defecto y reglas | Historia |
 |---|---|---|---|
 | `cuestionario "T"` | Crea el cuestionario con el título T. Tiene que ser la primera línea útil del archivo. | El título no puede estar vacío ni ser solo espacios. Solo puede haber una línea `cuestionario`. | HU-01 |
-| `aleatorio` | Marca el cuestionario para que al aplicarlo las preguntas y opciones salgan en desorden. | Si no se escribe, el orden es el del archivo. En el Sprint 2 solo se guarda; se usa en el Sprint 4. | HU-07 |
+| `aleatorio` | Marca el cuestionario para que al aplicarlo las preguntas y opciones salgan en desorden. | Si no se escribe, el orden es el del archivo. Al aplicar, las preguntas se revuelven dentro de su sección y las opciones dentro de su pregunta; las secciones no cambian de lugar. | HU-07 |
 | `seccion "S"` | Empieza una sección llamada S. Todas las preguntas que siguen pertenecen a ella hasta la siguiente `seccion`. | Las preguntas que van antes de la primera sección quedan en una sección llamada "General". Si no hay preguntas sueltas, "General" no se crea. Al aplicar, cada sección da su propio puntaje. | HU-04 |
 | `pregunta TIPO "E"` | Crea una pregunta del tipo indicado con el enunciado E y la agrega a la sección actual. | El tipo solo puede ser `opcion`, `vf` o `abierta`. | HU-02, HU-03 |
 | `puntos N` | La pregunta vale N puntos. | Si no se escribe, vale 1. N tiene que ser mayor a 0. El total del cuestionario es la suma de los puntos de todas las preguntas. | HU-04 |
@@ -29,7 +29,7 @@ Los errores de las tres partes se juntan, se ordenan por línea y se muestran to
 | `- "X"` | Agrega la opción X como **incorrecta**. | Solo en preguntas `opcion`. Junto con las `*` tiene que haber al menos 2 opciones. | HU-02 |
 | `respuesta verdadero` / `respuesta falso` | Guarda cuál es la respuesta correcta de una pregunta de verdadero o falso. | Solo en preguntas `vf`, una sola vez y es obligatoria. | HU-02 |
 | `acepta "a", "b"` | Guarda las respuestas que se dan por buenas en una pregunta abierta. | Solo en preguntas `abierta`. Es obligatoria y ninguna respuesta puede estar vacía. Al comparar se ignoran mayúsculas, acentos y espacios de más (sección 6). | HU-03 |
-| `explicacion "X"` | Guarda un texto que se le muestra al alumno si contesta mal. | Cualquier tipo de pregunta, una sola vez. Se usa en el Sprint 4. | HU-07 |
+| `explicacion "X"` | Guarda un texto que se le muestra al alumno si contesta mal. | Cualquier tipo de pregunta, una sola vez. Solo se muestra si el alumno contesta mal. | HU-07 |
 | `# ...` | Comentario: todo lo que sigue se ignora. | Un `#` dentro de comillas sí es parte del texto. | HU-01 |
 
 Las líneas que van debajo de una pregunta (opciones, `respuesta`, `acepta` y `explicacion`) pueden ir en cualquier orden. Una pregunta termina cuando empieza otra `pregunta`, una `seccion` o se acaba el archivo.
@@ -124,10 +124,29 @@ El intérprete (`src/cuestiona/interprete.py`) solo trabaja con un cuestionario 
 | Calificación | Una pregunta bien suma todos sus puntos y una mal suma 0. No hay puntos parciales. | HU-04 CA1 |
 | Final | Muestra los puntos de cada sección, la calificación total con porcentaje y las preguntas que estuvieron mal con lo que contestó el alumno y la respuesta correcta. | HU-06 CA3 y CA4, HU-04 CA7 |
 
-Las preguntas salen en el orden del archivo aunque el cuestionario diga `aleatorio`, y la `explicacion` todavía no se muestra. Las dos cosas son de la HU-07 (Sprint 4).
+En el Sprint 4 se agregó la HU-07:
+
+| Situación | Qué pasa | Historia |
+|---|---|---|
+| El alumno contesta mal una pregunta con `explicacion` | Se muestra `Explicación: ...` justo después de su respuesta y otra vez en la lista del final. | HU-07 CA1 |
+| La contesta bien, o la pregunta no tiene `explicacion` | No se muestra nada extra. | HU-07 CA2 y CA3 |
+| El cuestionario dice `aleatorio` | Las preguntas de cada sección y las opciones de cada pregunta salen en desorden cada vez. Las letras (`a)`, `b)`...) se ponen según el orden en que se ven, y se califica con la opción elegida, no con su lugar en el archivo. | HU-07 CA4 y CA5 |
+| No dice `aleatorio` | Todo sale en el orden del archivo. | HU-07 CA6 |
+| Se usa `--semilla N` | El desorden sale siempre igual para el mismo N (sirve para demostraciones y pruebas). | HU-07 |
 
 Si la entrada se termina antes de contestar todo (por ejemplo, con Ctrl+Z en Windows), el programa dice `Se terminó la entrada antes de contestar todas las preguntas.` y termina con código 1. Con Ctrl+C dice `Se canceló el cuestionario.`
 
 ## Referencias
 
 Aho, A. V., Lam, M. S., Sethi, R. y Ullman, J. D. (2006). *Compilers: Principles, techniques, and tools* (2.ª ed.). Addison-Wesley.
+
+## 8. Qué hace `cuestiona exportar` (Sprint 4)
+
+Igual que `aplicar`, solo trabaja con un cuestionario sin errores. Si hay errores los muestra y dice `No se creó ningún archivo porque el cuestionario tiene errores.` (HU-08 CA6). Si no, crea los archivos junto al `.cst`, con el mismo nombre:
+
+| Formato | Qué contiene | Historia |
+|---|---|---|
+| `ARCHIVO.json` | Todo el cuestionario, con las respuestas: título, `aleatorio`, total de puntos y cada sección con sus preguntas (tipo, enunciado, puntos, opciones con `correcta`, `respuesta` como `true` o `false`, `aceptadas`, explicación y línea). | HU-08 CA1 y CA2 |
+| `ARCHIVO.html` | Una página que se abre sin internet. El alumno contesta, presiona Calificar y ve su resultado por sección, qué tuvo mal y las explicaciones. Si el cuestionario dice `aleatorio`, la página también revuelve preguntas y opciones. | HU-08 CA3 y CA4, HU-07 |
+
+En la página no se escriben las respuestas correctas (HU-08 CA5). Por cada pregunta se guarda la huella SHA-256 de `sal|valor`, donde `valor` es el número de la opción correcta (empezando en 0), `v` o `f`, o cada respuesta de `acepta` ya normalizada como en la sección 6, y `sal` es un texto al azar distinto en cada exportación y en cada pregunta. Al calificar, la página saca la huella de lo que contestó el alumno con la misma limpieza y la compara. La explicación va codificada en base64 para que tampoco se lea a simple vista, porque a veces da pistas de la respuesta.

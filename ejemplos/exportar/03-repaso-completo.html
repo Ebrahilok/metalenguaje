@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Cuestiona">
+<title>Repaso de Procesadores de Lenguajes</title>
+<style>
+:root {
+  --fondo: #f6f7f9; --tarjeta: #ffffff; --texto: #1d2330; --suave: #5b6475;
+  --borde: #d8dce3; --acento: #2f5bd3; --bien: #1f7a45; --bien-fondo: #e6f4ec;
+  --mal: #b3261e; --mal-fondo: #fbeaea;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #14171c; --tarjeta: #1d2128; --texto: #e7e9ee; --suave: #a3abba;
+    --borde: #353b46; --acento: #8aa8ff; --bien: #6fd39a; --bien-fondo: #17301f;
+    --mal: #ff8a80; --mal-fondo: #3a1d1d;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 1.6rem; margin: 0 0 4px; }
+.resumen { color: var(--suave); margin: 0 0 24px; }
+h2 { font-size: 1.15rem; margin: 32px 0 12px; }
+h2 small { color: var(--suave); font-weight: normal; font-size: .9rem; }
+.pregunta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px;
+  padding: 16px; margin: 0 0 14px; }
+.pregunta legend { padding: 0 6px; font-weight: 600; }
+.pregunta .valor { color: var(--suave); font-weight: normal; font-size: .9rem; }
+.enunciado { margin: 0 0 10px; }
+.opciones label { display: flex; gap: 10px; align-items: flex-start; padding: 6px 8px;
+  border-radius: 6px; cursor: pointer; }
+.opciones label:hover { background: var(--fondo); }
+.opciones input { margin-top: 5px; }
+.abierta { width: 100%; padding: 8px 10px; font: inherit; color: inherit; background: var(--fondo);
+  border: 1px solid var(--borde); border-radius: 6px; }
+.pregunta.bien { border-color: var(--bien); background: var(--bien-fondo); }
+.pregunta.mal { border-color: var(--mal); background: var(--mal-fondo); }
+.retro { margin: 10px 0 0; font-size: .95rem; }
+.botones { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+button { font: inherit; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--acento);
+  background: var(--acento); color: #fff; cursor: pointer; }
+button.secundario { background: transparent; color: var(--acento); }
+#resultado { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 10px;
+  padding: 16px; margin-top: 20px; }
+#resultado h2 { margin-top: 0; }
+#resultado ul { margin: 8px 0 0; padding-left: 20px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Repaso de Procesadores de Lenguajes</h1>
+<p class="resumen">4 preguntas, 5 puntos en total. Contesta todas las preguntas y presiona Calificar.</p>
+<form id="cuestionario" onsubmit="return false">
+<section class="seccion" data-seccion="0">
+<h2>General <small>1 punto</small></h2>
+<fieldset class="pregunta" id="p1">
+<legend><span class="num">Pregunta 1</span> <span class="valor">1 punto</span></legend>
+<p class="enunciado">EBNF sirve para escribir reglas de un lenguaje.</p>
+<div class="opciones">
+<label><input type="radio" name="p1" value="v"> <span>Verdadero</span></label>
+<label><input type="radio" name="p1" value="f"> <span>Falso</span></label>
+</div>
+<p class="retro" hidden></p>
+</fieldset>
+</section>
+<section class="seccion" data-seccion="1">
+<h2>Análisis léxico <small>3 puntos</small></h2>
+<fieldset class="pregunta" id="p2">
+<legend><span class="num">Pregunta 2</span> <span class="valor">2 puntos</span></legend>
+<p class="enunciado">¿Qué hace el analizador léxico?</p>
+<div class="opciones">
+<label><input type="radio" name="p2" value="0"> <span>Separa el texto en tokens</span></label>
+<label><input type="radio" name="p2" value="1"> <span>Ejecuta el programa</span></label>
+<label><input type="radio" name="p2" value="2"> <span>Dibuja la interfaz</span></label>
+</div>
+<p class="retro" hidden></p>
+</fieldset>
+<fieldset class="pregunta" id="p3">
+<legend><span class="num">Pregunta 3</span> <span class="valor">1 punto</span></legend>
+<p class="enunciado">¿Con qué se reconocen los tokens?</p>
+<input type="text" class="abierta" name="p3" autocomplete="off" aria-label="Respuesta de la pregunta 3">
+<p class="retro" hidden></p>
+</fieldset>
+</section>
+<section class="seccion" data-seccion="2">
+<h2>Análisis sintáctico <small>1 punto</small></h2>
+<fieldset class="pregunta" id="p4">
+<legend><span class="num">Pregunta 4</span> <span class="valor">1 punto</span></legend>
+<p class="enunciado">¿Qué recibe el analizador sintáctico?</p>
+<div class="opciones">
+<label><input type="radio" name="p4" value="0"> <span>El archivo sin leer</span></label>
+<label><input type="radio" name="p4" value="1"> <span>La lista de tokens</span></label>
+</div>
+<p class="retro" hidden></p>
+</fieldset>
+</section>
+<div class="botones">
+<button type="button" id="calificar">Calificar</button>
+<button type="button" id="reiniciar" class="secundario" hidden>Volver a intentar</button>
+</div>
+</form>
+<div id="resultado" hidden></div>
+</main>
+<script>
+var DATOS = {"aleatorio": true, "secciones": ["General", "Análisis léxico", "Análisis sintáctico"], "preguntas": [{"id": "p1", "tipo": "vf", "puntos": 1, "seccion": 0, "sal": "50c91c5f683c00b3p1", "huellas": ["8b7d57691ab81db1bf612ff8fce8a099eafd0161f38f619e94a8b60aeee5f241"], "opciones": 0, "exp": null}, {"id": "p2", "tipo": "opcion", "puntos": 2, "seccion": 1, "sal": "50c91c5f683c00b3p2", "huellas": ["d782e73a1b1657010490db8fbaef62704a33283944bd48f414562ee4ef4464ac"], "opciones": 3, "exp": null}, {"id": "p3", "tipo": "abierta", "puntos": 1, "seccion": 1, "sal": "50c91c5f683c00b3p3", "huellas": ["4e7259c1739c2f4691e452d18905c9d6b333b47d55378c5093d7ac5cb79fc93e", "2043c7513b9261943b19406883959a013bd372e6439dd38b64a7003fa347e4bf"], "opciones": 0, "exp": "Q2FkYSB0b2tlbiBzZSBwdWVkZSBkZXNjcmliaXIgY29uIHVuIHBhdHLDs24u"}, {"id": "p4", "tipo": "opcion", "puntos": 1, "seccion": 2, "sal": "50c91c5f683c00b3p4", "huellas": ["73da44901b4f0456c85f3a3daba6afc6f171a500a950dada70cccd861cdb229b"], "opciones": 2, "exp": "UHJpbWVybyBwYXNhIGVsIGzDqXhpY28geSBsdWVnbyBlbCBzaW50w6FjdGljby4="}]};
+
+function normalizar(texto) {
+  var descompuesto = texto.toLowerCase().normalize("NFD");
+  var letras = [];
+  for (var c of descompuesto) {
+    if (/\p{Mn}/u.test(c)) {
+      if (c === "̃" && letras.length && letras[letras.length - 1] === "n") letras.push(c);
+      continue;
+    }
+    letras.push(c);
+  }
+  return letras.join("").normalize("NFC").split(/\s+/).filter(Boolean).join(" ");
+}
+
+function sha256(texto) {
+  var bytes = new TextEncoder().encode(texto);
+  var ascii = "";
+  var i, j;
+  for (i = 0; i < bytes.length; i++) ascii += String.fromCharCode(bytes[i]);
+  function rotar(valor, cuanto) { return (valor >>> cuanto) | (valor << (32 - cuanto)); }
+  var maxPalabra = Math.pow(2, 32);
+  var resultado = "";
+  var palabras = [];
+  var bits = ascii.length * 8;
+  var h = [], k = [];
+  var primos = 0;
+  var compuesto = {};
+  for (var candidato = 2; primos < 64; candidato++) {
+    if (!compuesto[candidato]) {
+      for (i = 0; i < 313; i += candidato) compuesto[i] = candidato;
+      h[primos] = (Math.pow(candidato, 0.5) * maxPalabra) | 0;
+      k[primos++] = (Math.pow(candidato, 1 / 3) * maxPalabra) | 0;
+    }
+  }
+  ascii += "\x80";
+  while (ascii.length % 64 - 56) ascii += "\x00";
+  for (i = 0; i < ascii.length; i++) {
+    j = ascii.charCodeAt(i);
+    palabras[i >> 2] |= j << ((3 - i) % 4) * 8;
+  }
+  palabras[palabras.length] = (bits / maxPalabra) | 0;
+  palabras[palabras.length] = bits;
+  for (j = 0; j < palabras.length;) {
+    var w = palabras.slice(j, j += 16);
+    var anterior = h;
+    h = h.slice(0, 8);
+    for (i = 0; i < 64; i++) {
+      var w15 = w[i - 15], w2 = w[i - 2];
+      var a = h[0], e = h[4];
+      var t1 = h[7]
+        + (rotar(e, 6) ^ rotar(e, 11) ^ rotar(e, 25))
+        + ((e & h[5]) ^ ((~e) & h[6]))
+        + k[i]
+        + (w[i] = (i < 16) ? w[i] : (
+            w[i - 16]
+            + (rotar(w15, 7) ^ rotar(w15, 18) ^ (w15 >>> 3))
+            + w[i - 7]
+            + (rotar(w2, 17) ^ rotar(w2, 19) ^ (w2 >>> 10))
+          ) | 0);
+      var t2 = (rotar(a, 2) ^ rotar(a, 13) ^ rotar(a, 22))
+        + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+      h = [(t1 + t2) | 0].concat(h);
+      h[4] = (h[4] + t1) | 0;
+    }
+    for (i = 0; i < 8; i++) h[i] = (h[i] + anterior[i]) | 0;
+  }
+  for (i = 0; i < 8; i++) {
+    for (j = 3; j + 1; j--) {
+      var b = (h[i] >> (j * 8)) & 255;
+      resultado += ((b < 16) ? 0 : "") + b.toString(16);
+    }
+  }
+  return resultado;
+}
+
+function decodificar(b64) {
+  var binario = atob(b64);
+  var bytes = new Uint8Array(binario.length);
+  for (var i = 0; i < binario.length; i++) bytes[i] = binario.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function revolver(lista) {
+  for (var i = lista.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = lista[i]; lista[i] = lista[j]; lista[j] = t;
+  }
+  return lista;
+}
+
+function numerar() {
+  document.querySelectorAll(".pregunta .num").forEach(function (span, i) {
+    span.textContent = "Pregunta " + (i + 1);
+  });
+}
+
+function desordenar() {
+  // HU-07 CA4: preguntas revueltas dentro de su sección y opciones revueltas.
+  document.querySelectorAll(".seccion").forEach(function (seccion) {
+    revolver(Array.from(seccion.querySelectorAll(".pregunta"))).forEach(function (p) {
+      seccion.appendChild(p);
+    });
+  });
+  document.querySelectorAll(".opciones").forEach(function (grupo) {
+    if (grupo.querySelector('input[value="v"]')) return;
+    revolver(Array.from(grupo.children)).forEach(function (o) { grupo.appendChild(o); });
+  });
+  numerar();
+}
+
+function respuestaDe(p) {
+  if (p.tipo === "abierta") {
+    return normalizar(document.querySelector('input[name="' + p.id + '"]').value);
+  }
+  var marcada = document.querySelector('input[name="' + p.id + '"]:checked');
+  return marcada ? marcada.value : "";
+}
+
+function esCorrecta(p, valor) {
+  return valor !== "" && p.huellas.indexOf(sha256(p.sal + "|" + valor)) !== -1;
+}
+
+function textoCorrecto(p) {
+  // Solo se puede decir cuál era la correcta en opcion y vf, probando cada una.
+  var candidatos = p.tipo === "vf" ? ["v", "f"] : [];
+  for (var i = 0; p.tipo === "opcion" && i < p.opciones; i++) candidatos.push(String(i));
+  for (var c of candidatos) {
+    if (esCorrecta(p, c)) {
+      var input = document.querySelector('input[name="' + p.id + '"][value="' + c + '"]');
+      return input.parentElement.querySelector("span").textContent;
+    }
+  }
+  return null;
+}
+
+function calificar() {
+  var porSeccion = DATOS.secciones.map(function (nombre) { return { nombre: nombre, obtenido: 0, total: 0 }; });
+  var obtenido = 0, total = 0, falladas = [];
+  DATOS.preguntas.forEach(function (p) {
+    var caja = document.getElementById(p.id);
+    var retro = caja.querySelector(".retro");
+    var valor = respuestaDe(p);
+    var bien = esCorrecta(p, valor);
+    total += p.puntos;
+    porSeccion[p.seccion].total += p.puntos;
+    caja.classList.remove("bien", "mal");
+    caja.classList.add(bien ? "bien" : "mal");
+    var mensajes = [];
+    if (bien) {
+      obtenido += p.puntos;
+      porSeccion[p.seccion].obtenido += p.puntos;
+      mensajes.push("Correcta.");
+    } else {
+      falladas.push(caja.querySelector(".num").textContent);
+      mensajes.push(valor === "" ? "Sin contestar." : "Incorrecta.");
+      var correcta = textoCorrecto(p);
+      if (correcta) mensajes.push("La respuesta correcta es: " + correcta + ".");
+      if (p.exp) mensajes.push("Explicación: " + decodificar(p.exp));
+    }
+    retro.textContent = mensajes.join(" ");
+    retro.hidden = false;
+  });
+  document.querySelectorAll("#cuestionario input").forEach(function (i) { i.disabled = true; });
+
+  var caja = document.getElementById("resultado");
+  caja.innerHTML = "";
+  var h = document.createElement("h2");
+  var porcentaje = total ? Math.round(obtenido * 100 / total) : 0;
+  h.textContent = "Calificación: " + obtenido + " de " + total + " puntos (" + porcentaje + "%)";
+  caja.appendChild(h);
+  var ul = document.createElement("ul");
+  porSeccion.forEach(function (s) {
+    if (!s.total) return;
+    var li = document.createElement("li");
+    li.textContent = s.nombre + ": " + s.obtenido + " de " + s.total;
+    ul.appendChild(li);
+  });
+  caja.appendChild(ul);
+  var p = document.createElement("p");
+  p.textContent = falladas.length ? "Preguntas que estuvieron mal: " + falladas.join(", ") + "." : "Contestaste todas bien.";
+  caja.appendChild(p);
+  caja.hidden = false;
+  document.getElementById("calificar").hidden = true;
+  document.getElementById("reiniciar").hidden = false;
+  caja.scrollIntoView({ behavior: "smooth" });
+}
+
+function reiniciar() {
+  document.getElementById("cuestionario").reset();
+  document.querySelectorAll("#cuestionario input").forEach(function (i) { i.disabled = false; });
+  document.querySelectorAll(".pregunta").forEach(function (c) {
+    c.classList.remove("bien", "mal");
+    c.querySelector(".retro").hidden = true;
+  });
+  document.getElementById("resultado").hidden = true;
+  document.getElementById("calificar").hidden = false;
+  document.getElementById("reiniciar").hidden = true;
+  if (DATOS.aleatorio) desordenar();
+  window.scrollTo(0, 0);
+}
+
+if (typeof document !== "undefined") {
+  document.getElementById("calificar").addEventListener("click", calificar);
+  document.getElementById("reiniciar").addEventListener("click", reiniciar);
+  if (DATOS.aleatorio) desordenar();
+}
+</script>
+</body>
+</html>

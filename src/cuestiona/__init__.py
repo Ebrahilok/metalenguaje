@@ -7,7 +7,7 @@ from .sintactico import analizar
 from .validador import validar
 from .interprete import Resultado, aplicar
 
-__version__ = "0.3.0"
+__version__ = "1.0.0"
 
 
 def procesar(texto: str, archivo: str = "cuestionario.cst"):

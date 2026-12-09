@@ -144,3 +144,102 @@ def test_entrada_que_se_acaba():
     cuestionario, _ = procesar(REPASO, "p.cst")
     with pytest.raises(EntradaTerminada):
         aplicar(cuestionario, io.StringIO("v\n"), io.StringIO())
+
+
+# ---------------------------------------------------------------- HU-07 (Sprint 4)
+
+import random
+
+from cuestiona.interprete import LETRAS
+
+CON_EXPLICACION = '''cuestionario "Explicaciones"
+
+pregunta vf "El léxico arma el árbol."
+  respuesta falso
+  explicacion "El árbol lo arma el sintáctico."
+
+pregunta vf "Un comentario se ignora."
+  respuesta verdadero
+'''
+
+
+def test_explicacion_cuando_contesta_mal():
+    # HU-07 CA1
+    _, salida = contestar(CON_EXPLICACION, "v", "v")
+    assert "Explicación: El árbol lo arma el sintáctico." in salida.split("Resultado")[0]
+
+
+def test_sin_explicacion_cuando_contesta_bien():
+    # HU-07 CA2
+    _, salida = contestar(CON_EXPLICACION, "f", "v")
+    assert "Explicación" not in salida
+
+
+def test_pregunta_sin_explicacion_funciona_igual():
+    # HU-07 CA3: la segunda pregunta no tiene explicación.
+    resultado, salida = contestar(CON_EXPLICACION, "f", "f")
+    assert resultado.obtenido == 1
+    assert "Explicación" not in salida
+
+
+ALEATORIO = 'cuestionario "Revuelto" aleatorio\n' + "".join(
+    f'pregunta opcion "Pregunta {n}"\n  * "Correcta {n}"\n  - "Mal A{n}"\n  - "Mal B{n}"\n  - "Mal C{n}"\n'
+    for n in range(1, 7)
+)
+
+
+def _aplicar_viendo(texto, azar, elegir):
+    """Aplica el cuestionario contestando con elegir(lineas_de_opciones) en cada pregunta."""
+    cuestionario, errores = procesar(texto, "p.cst")
+    assert errores == []
+
+    class Entrada:
+        """Contesta mirando lo que ya se escribió en la salida."""
+
+        def readline(self):
+            bloque = salida.getvalue().split("Pregunta ")[-1]
+            opciones = [l.strip() for l in bloque.splitlines() if l.startswith("  ") and ") " in l]
+            return elegir(opciones) + "\n"
+
+    salida = io.StringIO()
+    resultado = aplicar(cuestionario, Entrada(), salida, azar)
+    return cuestionario, resultado, salida.getvalue()
+
+
+def _letra_correcta(opciones):
+    return next(o[0] for o in opciones if "Correcta" in o)
+
+
+def test_aleatorio_revuelve_preguntas_y_opciones():
+    # HU-07 CA4
+    _, _, salida = _aplicar_viendo(ALEATORIO, random.Random(1), _letra_correcta)
+    enunciados = [l for l in salida.splitlines() if l.startswith("Pregunta ") and " de " not in l]
+    assert sorted(enunciados) == [f"Pregunta {n}" for n in range(1, 7)]
+    assert enunciados != [f"Pregunta {n}" for n in range(1, 7)]
+    primeras = [l for l in salida.splitlines() if l.startswith("  a) ")]
+    assert any("Correcta" not in l for l in primeras)
+
+
+def test_aleatorio_califica_bien_aunque_cambie_de_lugar():
+    # HU-07 CA5
+    cuestionario, resultado, _ = _aplicar_viendo(ALEATORIO, random.Random(5), _letra_correcta)
+    assert resultado.obtenido == resultado.total == 6
+    # El cuestionario original no se modificó.
+    assert [p.enunciado for p in cuestionario.preguntas()] == [f"Pregunta {n}" for n in range(1, 7)]
+    assert all(p.opciones[0].correcta for p in cuestionario.preguntas())
+
+
+def test_aleatorio_respuesta_correcta_con_la_letra_que_se_vio():
+    _, resultado, _ = _aplicar_viendo(ALEATORIO, random.Random(5), lambda ops: "a" if "Correcta" not in ops[0] else "b")
+    for fallada in resultado.falladas:
+        assert "Correcta" in fallada.respuesta_correcta
+        assert fallada.respuesta_correcta[0] in LETRAS
+
+
+def test_sin_aleatorio_el_orden_es_el_del_archivo():
+    # HU-07 CA6: aunque se le pase un azar, sin "aleatorio" no se revuelve.
+    texto = ALEATORIO.replace(" aleatorio", "")
+    _, _, salida = _aplicar_viendo(texto, random.Random(1), lambda ops: "a")
+    enunciados = [l for l in salida.splitlines() if l.startswith("Pregunta ") and " de " not in l]
+    assert enunciados == [f"Pregunta {n}" for n in range(1, 7)]
+    assert all("Correcta" in l for l in salida.splitlines() if l.startswith("  a) "))

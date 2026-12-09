@@ -1,7 +1,7 @@
 # Product Backlog
 
 **Responsable:** Ebrahim Ali (Product Owner)  
-**Última actualización:** 6 de diciembre de 2026 (cierre del Sprint 3)
+**Última actualización:** 13 de diciembre de 2026 (cierre del Sprint 4 y del proyecto)
 
 Las historias técnicas (HT) y las de usuario (HU) están mezcladas y ordenadas por sprint; dentro de cada sprint la de prioridad más alta va arriba. La estimación está en **puntos de historia (SP)** con la escala 1, 2, 3, 5, 8: es esfuerzo relativo, no horas. El sprint asignado se confirma en cada Sprint Planning.
 
@@ -19,9 +19,9 @@ Las historias técnicas (HT) y las de usuario (HU) están mezcladas y ordenadas 
 | HU-06 | Aplicar el cuestionario en consola | Alta (8) | 8 SP | Sprint 3 (Terminado) |
 | HU-04 | Puntos por pregunta y secciones | Media (9) | 5 SP | Sprint 3 (Terminado) |
 | HU-10 | Validar el lenguaje con la docente | Media (10) | 3 SP | Sprint 3 ([Completar: Terminado, o En progreso y pasa al Sprint 4]) |
-| HU-09 | Manual de usuario con ejemplos | Alta (11) | 3 SP | Sprint 4 (Pendiente) |
-| HU-08 | Exportar el cuestionario a JSON y HTML | Media (12) | 8 SP | Sprint 4 (Pendiente) |
-| HU-07 | Retroalimentación y orden aleatorio | Baja (13) | 5 SP | Sprint 4 (Pendiente) |
+| HU-09 | Manual de usuario con ejemplos | Alta (11) | 3 SP | Sprint 4 (Terminado) |
+| HU-08 | Exportar el cuestionario a JSON y HTML | Media (12) | 8 SP | Sprint 4 (Terminado) |
+| HU-07 | Retroalimentación y orden aleatorio | Baja (13) | 5 SP | Sprint 4 (Terminado) |
 
 **Historias de usuario:** 50 SP. **Historias técnicas:** 11 SP. **Total:** 61 SP.
 
@@ -179,7 +179,7 @@ Historia de usuario | Prioridad Media | 3 SP | Sprint 3
 
 ### Sprint 4: Cierre, documentación y demostración
 
-Del 7 al 13 de diciembre de 2026. Puntos comprometidos: 16.
+Del 7 al 13 de diciembre de 2026. Puntos comprometidos: 16. Puntos terminados: 16.
 
 Historia de usuario | Prioridad Alta | 3 SP | Sprint 4
 
