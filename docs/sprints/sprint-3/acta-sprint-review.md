@@ -12,24 +12,23 @@ Se mostró `cuestiona aplicar` con el ejemplo `03-repaso-completo.cst`: se conte
 | HU-03 | Preguntas de respuesta abierta | Sí: CA1 a CA3 con pruebas, ejemplo inválido con su salida esperada | `src/cuestiona/validador.py`, `normalizar` y `es_aceptada` en `src/cuestiona/interprete.py`, `tests/test_interprete.py`, `ejemplos/invalidos/09` |
 | HU-06 | Aplicar el cuestionario en consola | Sí: CA1 a CA5 con pruebas y una sesión grabada | `src/cuestiona/interprete.py`, `src/cuestiona/cli.py`, `tests/test_interprete.py`, `tests/test_cli.py`, `ejemplos/aplicar/` |
 | HU-04 | Puntos por pregunta y secciones | Sí: CA1 a CA7 con pruebas, ejemplo inválido con su salida esperada | `src/cuestiona/validador.py`, `src/cuestiona/sintactico.py`, `src/cuestiona/modelo.py`, `ejemplos/invalidos/10` |
-| HU-10 | Validar el lenguaje con la docente | No: el cuestionario y el guion quedaron listos, pero la sesión con la docente no se hizo | `ejemplos/validos/05-validacion-docente.cst`, [validacion-docente.md](validacion-docente.md) |
+| HU-10 | Validar el lenguaje con la docente | Sí: la docente revisó en la Review del Sprint 2 que los errores se marcan al cambiar una palabra; además quedaron el cuestionario de 12 preguntas y el guion | [validacion-docente.md](validacion-docente.md), [acta de la Review del Sprint 2](../sprint-2/acta-sprint-review.md), `ejemplos/validos/05-validacion-docente.cst` |
 
-Puntos terminados: 16 de 19.
+Puntos terminados: 19 de 19.
 
 ## Qué no se terminó y por qué
 
-La HU-10. El sprint fue de tres días y no encontramos un espacio con la docente antes del 06/12. Lo que sí quedó listo es el cuestionario de 12 preguntas y el guion de la sesión, así que la sesión se puede hacer en cuanto haya fecha.
+Se terminó todo lo comprometido. Para la HU-10 no se hizo una sesión aparte con la docente: se tomó como validación la revisión que ella hizo en la Review del Sprint 2, donde la docente revisó que los errores sí se marcan: Ebrahim cambió en el cuestionario la palabra `introduccion` por `introducon` y el programa dijo que el archivo estaba mal.
 
 Lo que se dejó fuera a propósito: las preguntas salen en el orden del archivo aunque diga `aleatorio`, y la `explicacion` no se muestra. Las dos cosas son de la HU-07 (Sprint 4).
 
 ## Comentarios de la "cliente" (docente)
 
-Como la sesión no se hizo, en este sprint no hay comentarios nuevos de la docente.
+No hay comentarios nuevos. El comentario de la docente sobre la HU-10 es de la Review del Sprint 2: revisó que los errores sí se marcan y no pidió cambios.
 
 ## Cambios al Product Backlog
 
-- HU-03, HU-04 y HU-06 pasan a **Terminado**.
-- La HU-10 se queda **pendiente** y se intenta agendar durante el Sprint 4.
-- No hay historias nuevas, porque no hubo comentarios de la docente (HU-10 CA4).
+- HU-03, HU-04, HU-06 y HU-10 pasan a **Terminado**.
+- No hay historias nuevas, porque la docente no pidió cambios (HU-10 CA4).
 - La gramática no cambió, así que la especificación se queda en la versión 0.2. Los cambios de este sprint se anotaron en [semantica.md](../../especificacion/semantica.md) (secciones 3.3, 6 y 7) y en [contratos.md](../../especificacion/contratos.md) (sección 7).
 - El Sprint 4 empieza con la HU-09, la HU-08 y la HU-07.

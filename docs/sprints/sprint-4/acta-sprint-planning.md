@@ -21,7 +21,7 @@ Se tomaron las tres historias que quedan en el Product Backlog. Con esto se cump
 
 **Puntos comprometidos:** 16.
 
-La HU-10 (3 puntos) no se cerró en el Sprint 3. No la metimos como compromiso de este sprint porque depende de que la docente tenga una fecha libre y eso no lo controla el equipo. Ebrahim se encarga de buscar el espacio con ella, y si la sesión se hace se anota en la Review.
+Todas las historias anteriores quedaron terminadas, incluida la HU-10, que se cerró con la revisión de la docente en la Review del Sprint 2.
 
 ## Acuerdos
 

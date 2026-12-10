@@ -19,3 +19,4 @@
 - [Manual de usuario](../../manual-de-usuario.md) y [documentación técnica](../../documentacion-tecnica.md)
 - [Semántica](../../especificacion/semantica.md) (secciones 7 y 8) y [contratos](../../especificacion/contratos.md) (sección 8)
 - [Guion de la demostración final](guion-demo.md)
+- [Validación interna del producto](validacion-interna.md) (respaldo de la HU-10)

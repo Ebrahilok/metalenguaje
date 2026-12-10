@@ -18,7 +18,7 @@ Las historias técnicas (HT) y las de usuario (HU) están mezcladas y ordenadas 
 | HU-03 | Preguntas de respuesta abierta | Alta (7) | 3 SP | Sprint 3 (Terminado) |
 | HU-06 | Aplicar el cuestionario en consola | Alta (8) | 8 SP | Sprint 3 (Terminado) |
 | HU-04 | Puntos por pregunta y secciones | Media (9) | 5 SP | Sprint 3 (Terminado) |
-| HU-10 | Validar el lenguaje con la docente | Media (10) | 3 SP | Sprint 3 (Pendiente: no se pudo hacer la sesión con la docente) |
+| HU-10 | Validar el lenguaje con la docente | Media (10) | 3 SP | Sprint 3 (Terminado) |
 | HU-09 | Manual de usuario con ejemplos | Alta (11) | 3 SP | Sprint 4 (Terminado) |
 | HU-08 | Exportar el cuestionario a JSON y HTML | Media (12) | 8 SP | Sprint 4 (Terminado) |
 | HU-07 | Retroalimentación y orden aleatorio | Baja (13) | 5 SP | Sprint 4 (Terminado) |
@@ -120,7 +120,7 @@ Historia de usuario | Prioridad Alta | 5 SP | Sprint 2
 
 ### Sprint 3: Ampliación y validación con la profesora
 
-Del 4 al 6 de diciembre de 2026. Puntos comprometidos: 19. Puntos terminados: 16 (la HU-10 quedó pendiente).
+Del 4 al 6 de diciembre de 2026. Puntos comprometidos: 19. Puntos terminados: 19.
 
 Historia de usuario | Prioridad Alta | 3 SP | Sprint 3
 

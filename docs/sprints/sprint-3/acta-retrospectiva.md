@@ -21,13 +21,13 @@
 ## ¿Qué se puede mejorar?
 
 - La HU-06 era la más grande (8 puntos) y se terminó hasta el último día, así que la revisión del Pull Request fue con prisa.
-- La HU-10 depende del tiempo de la docente y no se agendó desde el Planning.
+- La HU-10 dependía del tiempo de la docente y no se agendó una sesión aparte; se cerró con la revisión que ella hizo en la Review del Sprint 2, pero debimos anotarla desde ese día.
 - Al guardar la salida del programa en un archivo desde PowerShell, los acentos salían mal porque no se guardaba en UTF-8. Se arregló poniendo `PYTHONIOENCODING=utf-8`, pero nos costó un rato entender qué pasaba.
 
 ## Acciones para el siguiente sprint
 
 | Acción | Responsable |
 |---|---|
-| Agendar la sesión con la docente desde el Planning del Sprint 4 si la HU-10 no se cerró | Ebrahim Ali |
+| Anotar en el acta, el mismo día, todo lo que revise la docente | Ebrahim Ali |
 | Partir la HU-08 (8 puntos) en JSON y HTML para que no se junte todo el último día | Rey David Ayala Noriega |
 | Explicar en el manual (HU-09) cómo guardar la salida en UTF-8 en Windows | Juan Anyelo Valberde Lopez |

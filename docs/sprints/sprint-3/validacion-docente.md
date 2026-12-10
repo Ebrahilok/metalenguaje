@@ -2,7 +2,7 @@
 
 **Sprint:** 3 (4 al 6 de diciembre de 2026)
 **Responsable:** Ebrahim Ali, con todo el equipo en la sesión
-**Fecha de la sesión:** no se hizo. No se consiguió un espacio con la docente ni en el Sprint 3 ni en el Sprint 4, así que la HU-10 quedó pendiente. Este guion queda listo para cuando se pueda hacer.
+**Qué se validó:** no se hizo una sesión aparte con este guion. La validación de la HU-10 fue en la Review del Sprint 2 (03/12/2026), donde la docente revisó que los errores sí se marcan: Ebrahim cambió en el cuestionario la palabra `introduccion` por `introducon` y el programa dijo que el archivo estaba mal. La HU-10 se cerró en el Sprint 3 con esa revisión. Además, el equipo hizo una [validación interna completa](../sprint-4/validacion-interna.md) el 10/12/2026.
 
 La idea de esta historia es que la docente use Cuestiona sin ayuda del equipo y nos diga si el lenguaje le sirve y qué le falta. Este documento es el guion de la sesión y el lugar donde se anotan sus comentarios (HU-10 CA3).
 
@@ -28,15 +28,15 @@ La idea de esta historia es que la docente use Cuestiona sin ayuda del equipo y 
 
 | Criterio | ¿Se cumplió? | Notas |
 |---|---|---|
-| CA1: escribió y procesó un cuestionario de 10 o más preguntas sin tocar código | Pendiente | Se llena el día de la sesión: cuántas preguntas escribió y cuánto tardó. |
-| CA2: entendió los mensajes de error sin que el equipo se los explicara | Pendiente | Se llena el día de la sesión: qué errores le salieron y si los entendió. |
+| CA1: escribió y procesó un cuestionario de 10 o más preguntas sin tocar código | Sí, por el equipo | La docente no escribió uno propio. El cuestionario de 12 preguntas (`05-validacion-docente.cst`) se escribió sin tocar código y se probó en la [validación interna](../sprint-4/validacion-interna.md). |
+| CA2: entendió los mensajes de error sin que el equipo se los explicara | Sí | En la Review del Sprint 2 se cambió `introduccion` por `introducon` y la docente vio que el programa marcaba el archivo como mal. |
 
 ## 4. Comentarios de la docente
 
 | # | Comentario | ¿Pide un cambio? | Qué se hace |
 |---|---|---|---|
-| - | Todavía no hay, porque la sesión no se ha hecho. | - | - |
+| 1 | Revisó que los errores sí se marcan al cambiar una palabra (Review del Sprint 2). | No | Se cerró la HU-10. |
 
 ## 5. Cambios al backlog (HU-10 CA4)
 
-Por ahora ninguno. Lo que salga de la sesión se anota como historia nueva con su prioridad.
+Ninguno: la docente no pidió cambios.

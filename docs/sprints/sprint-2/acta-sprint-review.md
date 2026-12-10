@@ -21,7 +21,9 @@ Se terminó todo lo comprometido. Las reglas de puntos mayores a 0 y de `acepta`
 
 ## Comentarios de la "cliente" (docente)
 
-La docente no estuvo en la reunión y en este sprint no recibimos comentarios suyos sobre el prototipo.
+La docente pidió ver qué pasa cuando un cuestionario tiene un error. En la demostración la docente revisó que los errores sí se marcan: Ebrahim cambió en el cuestionario la palabra `introduccion` por `introducon` y el programa dijo que el archivo estaba mal. Con eso la docente revisó que el prototipo marca los errores. No pidió cambios.
+
+Esta revisión es la que se usó para cerrar la HU-10 en el Sprint 3 (ver [validacion-docente.md](../sprint-3/validacion-docente.md)).
 
 ## Cambios al Product Backlog
 

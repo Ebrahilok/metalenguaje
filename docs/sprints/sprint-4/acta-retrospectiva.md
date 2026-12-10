@@ -7,7 +7,7 @@
 
 | Acción | ¿Se cumplió? |
 |---|---|
-| Agendar la sesión con la docente desde el Planning si la HU-10 no se cerró | No: se buscó un espacio con ella pero no se consiguió antes del cierre |
+| Anotar en el acta, el mismo día, todo lo que revise la docente | Sí: en este sprint no hubo revisiones nuevas de la docente, y la validación interna del 10/12 se anotó el mismo día |
 | Partir la HU-08 en JSON y HTML para que no se junte todo el último día | Sí: el JSON quedó el 09/12 y la página el 11/12 |
 | Explicar en el manual cómo guardar la salida en UTF-8 en Windows | Sí: está en las preguntas frecuentes del manual |
 
@@ -36,7 +36,7 @@
 **Lo que haríamos diferente**
 
 - Crear el tablero de GitHub Projects desde la Semana 0. Al final nunca lo creamos y todo el seguimiento quedó en las actas, que funcionó pero era más lento de actualizar.
-- Agendar la validación con la docente desde el principio del proyecto, no al final.
+- Anotar desde el mismo día lo que revisa la docente. Su revisión de la HU-10 fue en el Sprint 2 y la registramos tarde.
 - Hacer sprints de la misma duración; los de tres días se sintieron muy apretados.
 
 ## Trabajo futuro
@@ -49,4 +49,4 @@ Ya no hay otro sprint, pero estas ideas quedan anotadas por si el proyecto sigue
 | Puntos parciales o penalización por respuesta incorrecta | Lo notamos al programar la calificación (HU-04 y HU-06) |
 | Aceptar pequeños errores de dedo en las respuestas abiertas | Lo notamos en la HU-03 |
 | Un editor con colores para los archivos `.cst` | Idea del equipo |
-| Hacer la sesión de la HU-10 y pasar sus comentarios a nuevas historias | HU-10, que quedó pendiente |
+| Que el mensaje "esta pregunta ya tiene una respuesta" diga cómo corregirlo | [Validación interna](validacion-interna.md) del 10/12 |

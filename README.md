@@ -13,7 +13,7 @@ El proyecto se trabaja con **Scrum** en 4 sprints de una semana.
 | Semana 0: Preparación | Visión, backlog inicial, Definition of Done, roles | ✅ Entregada |
 | Sprint 1: Fundamentos y especificación | Investigación de metalenguajes, gramática y notación v0.1, contratos entre las partes del programa | ✅ Entregado |
 | Sprint 2: Núcleo | Analizador léxico y sintáctico, validador, semántica, pruebas unitarias | ✅ Entregado |
-| Sprint 3: Ampliación y validación | Preguntas abiertas, puntos y secciones, aplicar el cuestionario en consola, validación con la docente | ✅ Entregado |
+| Sprint 3: Ampliación y validación | Preguntas abiertas, puntos y secciones, aplicar el cuestionario en consola, validación con la docente (HU-10) | ✅ Entregado |
 | Sprint 4: Cierre | Orden aleatorio y explicaciones, exportar a JSON y HTML, manual de usuario, documentación técnica, demo final | ✅ Entregado |
 
 ## Así se ve un cuestionario

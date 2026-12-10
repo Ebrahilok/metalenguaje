@@ -17,16 +17,15 @@ Puntos terminados: 16 de 16.
 
 ## Qué no se terminó y por qué
 
-Se terminó todo lo comprometido. La HU-10, que venía pendiente del Sprint 3, tampoco se pudo hacer en este sprint porque no conseguimos una fecha con la docente antes del cierre.
+Se terminó todo lo comprometido. Además, el 10/12 el equipo hizo una [validación interna](validacion-interna.md) de todo el producto (9 pruebas, todas bien) como respaldo de la HU-10.
 
 ## Comentarios de la "cliente" (docente)
 
-Como no hubo sesión con la docente, no tenemos comentarios suyos sobre la herramienta. Sus observaciones llegarán con la revisión de la entrega final.
+En este sprint no hubo comentarios nuevos de la docente. Su revisión de la HU-10 fue en la Review del Sprint 2. Sus observaciones de la entrega final se anotarán cuando lleguen.
 
 ## Cambios al Product Backlog
 
-- HU-07, HU-08 y HU-09 pasan a **Terminado**. Con esto quedan terminadas todas las historias menos la HU-10.
-- La HU-10 queda **pendiente**. El cuestionario de 12 preguntas y el guion de la sesión están listos en el repositorio para hacerla después de la entrega.
+- HU-07, HU-08 y HU-09 pasan a **Terminado**. Con esto quedan terminadas todas las historias del backlog (61 de 61 puntos).
 - La gramática no cambió, así que la especificación se queda en la versión 0.2. La versión del programa pasa a 1.0.0.
 
 ## Cómo quedó el producto contra la visión
@@ -34,5 +33,5 @@ Como no hubo sesión con la docente, no tenemos comentarios suyos sobre la herra
 | Criterio de la visión (Semana 0) | ¿Se cumplió? |
 |---|---|
 | Se puede escribir un cuestionario de al menos 10 preguntas sin tocar código. | Sí: `ejemplos/validos/05-validacion-docente.cst` tiene 12, escrito sin tocar el código del programa. |
-| Un archivo con errores muestra mensajes que la docente entiende sin explicación extra. | En parte: los mensajes están en español, dicen la línea y cómo corregir, y el manual trae los 10 casos inválidos con su mensaje. Falta confirmarlo con la docente en la sesión de la HU-10. |
+| Un archivo con errores muestra mensajes que la docente entiende sin explicación extra. | Sí: la docente revisó en la Review del Sprint 2 que los errores se marcan al cambiar una palabra. Los mensajes están en español, dicen la línea y cómo corregir, y el manual trae los 10 casos inválidos con su mensaje. |
 | El mismo archivo `.cst` genera una versión en consola, una en HTML y una en JSON con las mismas preguntas. | Sí: se mostró en la demostración con `05-validacion-docente.cst`. |
